@@ -102,7 +102,7 @@ Once synced, stop the client with the command
 
 If you are a new StealthCoin user, you can skip this section.
 
-If you are not a new user and are migrating to Ubuntu, you will need to The `wallet.dat` file can be found in your existing StealthCoin application data directory. It is found in these locations on the following platforms
+If you are not a new user and are migrating to Ubuntu, you will need to copy your `wallet.dat` file from your existing instance to this new server. The `wallet.dat` file can be found in your existing StealthCoin application data directory. It is found in these locations on the following platforms
 
 * Mac: `${HOME}/Library/Application Support/StealthCoin`
 * Linux: `${HOME}/.StealthCoin`
@@ -111,9 +111,10 @@ If you are not a new user and are migrating to Ubuntu, you will need to The `wal
 To get the `%appdata%` folder on Windows, find the "Run" command either in the windows menu (Windows 7 and below) or by using the search feature to find the command named "Run". In the dialog, type `%appdata%` to open the `%appdata%` folder (Windows 8 and above).
 
 On OS X, find the _Application Support_ folder by going to the *Finder*:
-– Click "Go"
-– Click on "Go To Folder"
-– Enter `~/Library/Application Support/` in the dialog
+
+* Click "Go"
+* Click on "Go To Folder"
+* Enter `~/Library/Application Support/` in the dialog
 
 From here, you should copy your wallet.dat file to your new Ubuntu VPS. On windows this can be done with the third-party *Putty* program. On OS X, this can be done with the *Terminal* programs (`/Applications/Utilities/Terminal)` or using *CyberDuck* or similar program.
 

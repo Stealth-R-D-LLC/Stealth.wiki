@@ -80,7 +80,7 @@ cd
 BOOTSTRAP_ID=0B8rWObF4xz1YRzd1VVNXM0JrWEE
 wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id='${BOOTSTRAP_ID} -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=${BOOTSTRAP_ID}" -O xst-bootstrap.7z && rm -rf /tmp/cookies.txt
 cd ~/.StealthCoin
-7z x xst-bootstrap.7z
+7z x ~/xst-bootstrap.7z
 ```
 ### Run the Bootstrap
 

@@ -262,7 +262,7 @@ OP_PURCHASE
 
 **Figure 6**
 
-<<OP_PURCHASE>>
+.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_PURCHASE.png
 
 Summary
 ~~~~~~~
@@ -301,7 +301,7 @@ OP_CLAIM
 
 **Figure 7**
 
-<<OP_CLAIM>>
+.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_CLAIM.png
 
 Summary
 ~~~~~~~
@@ -342,7 +342,7 @@ OP_SETSTAKERPUBKEY
 
 **Figure 8**
 
-<<OP_SETSTAKERPUBKEY>>
+.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_SETSTAKERPUBKEY.png
 
 Summary
 ~~~~~~~
@@ -382,7 +382,7 @@ OP_ACCUSEEXTRANEOUS
 
 **Figure 9**
 
-<<OP_ACCUSEEXTRANEOUS>>
+.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_ACCUSEEXTRANEOUS.png
 
 Summary
 ~~~~~~~
@@ -424,7 +424,7 @@ OP_ACCUSEDOUBLE
 
 **Figure 10**
 
-<<OP_ACCUSEDOUBLE>>
+.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_ACCUSEDOUBLE.png
 
 Summary
 ~~~~~~~
@@ -474,71 +474,75 @@ The code is presented both for python (for readability) and C++. The function `u
 Python Implementation
 ~~~~~~~~~~~~~~~~~~~~~
 
-def uisqrt(n):
-  if n == 0:
-    return 0
-  x = 1 << int(math.ceil(n.bit_length()/2.0))
-  y = (x + (n / x)) >> 1
-  while y < x:
-    x = y
-    y = (x + (n / x)) >> 1
-  return x
+::
 
-def uisqrt_int(n):
-  if n == 0:
-    return 0
-  b = n.bit_length()
-  x = 1 << (b >> 1)
-  if b ^ x:
-    x <<= 1
-  y = (x + (n / x)) >> 1
-  while y < x:
-    x = y
+  def uisqrt(n):
+    if n == 0:
+      return 0
+    x = 1 << int(math.ceil(n.bit_length()/2.0))
     y = (x + (n / x)) >> 1
-  return x
+    while y < x:
+      x = y
+      y = (x + (n / x)) >> 1
+    return x
+
+  def uisqrt_int(n):
+    if n == 0:
+      return 0
+    b = n.bit_length()
+    x = 1 << (b >> 1)
+    if b ^ x:
+      x <<= 1
+    y = (x + (n / x)) >> 1
+    while y < x:
+      x = y
+      y = (x + (n / x)) >> 1
+    return x
 
 
 C++ Implementation
 ~~~~~~~~~~~~~~~~~~
 
-const uint8_t bit_length_table[256] =
-        {  255, 0,
-           1,1, 2,2,2,2, 3,3,3,3,3,3,3,3, 4,4,4,4,4,4,4,4,4, 5,5,5,5,5,5,5,
-           5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
-           6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
-           6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
-           7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
-           7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
-           7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
-           7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7 };
+::
 
-uint8_t bit_length(uint8_t v)
-{
-    return bit_length_table[v];
-}
+  const uint8_t bit_length_table[256] =
+          {  255, 0,
+             1,1, 2,2,2,2, 3,3,3,3,3,3,3,3, 4,4,4,4,4,4,4,4,4, 5,5,5,5,5,5,5,
+             5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+             6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+             6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7 };
 
-uint32_t bit_length(uint32_t v)
-{
-    static const uint32_t ones = -1;
-    uint32_t r = 0;
-    if (v & (ones << 16)) { v >>= 16; r += 16; }
-    if (v & (ones <<  8)) { v >>=  8; r +=  8; }
-    return r + (uint32_t) bit_length_table[v];
-}
+  uint8_t bit_length(uint8_t v)
+  {
+      return bit_length_table[v];
+  }
 
-uint32_t uisqrt(uint32_t n)
-{
-    if (n == 0)
-        return 0;
-    uint32_t b = bit_length(n)
-    uint32_t x = 1 << (b >> 1);
-    if (b ^ x)
-        x <<= 1;
-    uint32_t y = (x + (n / x)) >> 1;
-    while (y < x)
-    {
-        x = y;
-        y = (x + (n / x)) >> 1;
-    }
-    return x;
-}
+  uint32_t bit_length(uint32_t v)
+  {
+      static const uint32_t ones = -1;
+      uint32_t r = 0;
+      if (v & (ones << 16)) { v >>= 16; r += 16; }
+      if (v & (ones <<  8)) { v >>=  8; r +=  8; }
+      return r + (uint32_t) bit_length_table[v];
+  }
+
+  uint32_t uisqrt(uint32_t n)
+  {
+      if (n == 0)
+          return 0;
+      uint32_t b = bit_length(n)
+      uint32_t x = 1 << (b >> 1);
+      if (b ^ x)
+          x <<= 1;
+      uint32_t y = (x + (n / x)) >> 1;
+      while (y < x)
+      {
+          x = y;
+          y = (x + (n / x)) >> 1;
+      }
+      return x;
+  }

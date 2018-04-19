@@ -306,8 +306,7 @@ OP_CLAIM
 Summary
 ~~~~~~~
 * 0x04 pushes the 4 byte ID onto the stack.
-* OP_CLAIM indicates to claim staker rewards assigned to the staker ID when
-the transaction spending this output is accepted into the blockchain.
+* OP_CLAIM indicates to claim staker rewards assigned to the staker ID when the transaction spending this output is accepted into the blockchain.
 * OP_CLAIM consumes the ID from the top of the stack.
 * OP_CLAIM returns to the stack the pubKey assigned to the ID when this output is spent.
 * OP_CHECKSIG requires a valid signature for this pubKey, ensuring proper authorization.

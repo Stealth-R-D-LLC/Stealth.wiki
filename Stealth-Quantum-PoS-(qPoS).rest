@@ -2,7 +2,7 @@
  Stealth Quantum Proof-Of-Stake (qPoS)
 =======================================
 
-(C) 2018 JAMES STROUD ALL RIGHTS RESERVED
+© 2018 JAMES STROUD ALL RIGHTS RESERVED
 
 WARNING
 =======

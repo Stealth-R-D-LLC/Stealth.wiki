@@ -1,5 +1,5 @@
 =============================================
- Stealth Quantum Proof-of-Stake (量子权益证明)
+ 量子权益证明 (Stealth Quantum Proof-of-Stake)
 =============================================
 
 © 2018 JAMES STROUD ALL RIGHTS RESERVED
@@ -464,7 +464,7 @@ ScriptSig (程序签名)
 
 如下函数 `uisqrt` 全面描述了如何从抵押评级人生成的净区块中计算得到权重。
 
-编码有python（为了可读性）和C++两类。函数 `uisqrt` 要求n为未签署 `int`，有对应于 `uint32_t` （C++编写）的限制。因此，未检查负数。为进行比较，给出了两个python函数。第一个是简单改编JavaScript函数得到的，描述在`here<https://www.akalin.com/computing-isqrt>`_。第二个python函数仅使用整数和按位运算，且最直接用于C++实施的版本。C++ bit_length函数是从 `here<http://graphics.stanford.edu/~seander/bithacks.html#IntegerLogLookup>`_描述的函数修订的。
+编码有python（为了可读性）和C++两类。函数 `uisqrt` 要求n为未签署 `int`，有对应于 `uint32_t` （C++编写）的限制。因此，未检查负数。为进行比较，给出了两个python函数。第一个是简单改编JavaScript函数得到的，描述在 `这里<https://www.akalin.com/computing-isqrt>`_。第二个python函数仅使用整数和按位运算，且最直接用于C++实施的版本。C++ `bit_length` 函数是从 `这里<http://graphics.stanford.edu/~seander/bithacks.html#IntegerLogLookup>`_描述的函数修订的。
 
 Python实施
 ~~~~~~~~~~~~~~

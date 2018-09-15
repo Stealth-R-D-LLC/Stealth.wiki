@@ -212,7 +212,6 @@ XST业主可以投票失活行为不端的抵押评级人。为删除抵押评�
 
 图3示出了双签署抵押评级人同时在两个区块链上生成区块的情况。在这种情况下，双签署抵押评级人尚未被任一区块链禁止，因为自发散起，双签署抵押评级人仅分别在两个区块链上生成了一次区块。
 
-Switchback. In some cases a signatory will produce a block on a chain, decide it will not win, produce a block on an alternate chain, decide it will not win, then eventually switch back to a chain that becomes the winning chain. This situation is illustrated in Figure 4, where a staker produced on C2, switched to C1, then switched back to C2.
 迂回。在一些情况下，签署人可能在一个区块链上生成一个区块，决定它没有胜出，在替代区块链上生成一个区块，决定它没有胜出，最后切换回到成为制胜区块链的区块链上。这种情况如图4所示，如果抵押评级人在C2上生成区块，切换到C1，然后切换回到C2。
 
 **图4**
@@ -253,7 +252,8 @@ Switchback. In some cases a signatory will produce a block on a chain, decide it
 上述登记簿的状态性质排除了在任意区块实现区块链重构。重构系指当客户切换到分叉上的另一个区块链上。为进行切换，客户必须从超出最新共同区块的最新登记簿快照开始给区块链重建索引。从720均匀划分高度的区块后的轮开始，客户的参考实施大约每小时拍一次快照。为重建索引，客户必须找到最新的共同区块，然后回溯到共同区块前面的最新登记簿快照。为缩小快照数据库，将删除超出4天的快照。
 
 实施
-To support qPoS, several new opcodes will be added to the scripting language:
+======
+
 为支持量子权益证明，会向脚本语言中添加几种新操作码：
 
 
@@ -310,7 +310,7 @@ OP_CLAIM
 .. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_CLAIM.png
 
 概要
-~~~
+~~~~~~~~
 * 0x04将4字节ID (识别码) 推到堆栈上。
 * OP_CLAIM表明当花费此输出的交易被区块链接受时，声明分配给抵押评级人ID的抵押评级人奖励。
 * OP_CLAIM从堆栈顶部开始消费ID。

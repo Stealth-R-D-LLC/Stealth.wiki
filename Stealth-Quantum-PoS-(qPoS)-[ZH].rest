@@ -340,4 +340,203 @@ ScriptSig (程序签名)
 
     <sig>
 
+OP_SETSTAKERPUBKEY
+------------------
 
+**图8**
+
+.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_SETSTAKERPUBKEY.png
+
+概要
+~~~~~~
+
+* 将分配给抵押评级人ID (识别码) 的公共密钥（“新公共密钥”）将被推到堆栈的顶部。
+* 0x04将4字节ID推到堆栈上。
+* OP_SETSTAKERPUBKEY表明如果接受含有输出的区块，为新公共密钥设置ID值。
+* OP_SETSTAKERPUBKEY从堆栈顶部消费新公共密钥和ID。
+* OP_SETSTAKERPUBKEY返回到当前分配给该ID的堆栈公共密钥（“旧公共密钥”）。
+* 因此，OP_CHECKSIG 要求提供旧公共密钥的有效签名，以确保正确授权。
+* 旧公共密钥收到与此TxOut有关的任何数值。
+
+CScript模板 (C程序模板)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    CScript() << OP_PUBKEY << 0x04 << OP_SETSTAKERPUBKEY << OP_CHECKSIG
+
+Enum 名称 (列举名称)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    TX_SETSTAKERPUBKEY
+
+ScriptSig (程序签名)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    <sig>
+
+OP_ACCUSEEXTRANEOUS
+-------------------
+
+**图9**
+
+.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_ACCUSEEXTRANEOUS.png
+
+概要
+~~~~~~~~
+* OP_PUSHDATA4从输入流中拉出4字节，这是将读出的数据长度。
+* 在读出的此数据中，前100字节为抵押评级人 ID (识别码) 及B1、B2和B3的3个哈希。
+* 在剩下的字节中，除了最后4个字节均为区块链C1数据。
+* 最后4个字节表示C1数据的长度。
+* OP_ACCUSEEXTRANEOUS使用顶部的这4个字节识别创建此区块链的C1数据。
+* 如果指控有效，则此操作不会返回任何东西到堆栈上；如果指控无效，则会失败。
+* C1区块为标题，只有区块B2和B3除外，它们包含签名。
+* 只有PUBKEY (公共密钥) 目的地可接受。这是一个效率考虑因素，因为产生的输出计划在执行指控时立即花费。
+
+CScript模板 (C程序模板)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    CScript() << OP_PUSHDATA4 << OP_ACCUSEEXTRANEOUS << OP_PUBKEY << OP_CHECKSIG
+
+Enum 名称 (列举名称)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    TX_ACCUSEEXTRANEOUS
+
+ScriptSig (程序签名)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    <sig>
+
+OP_ACCUSEDOUBLE
+---------------
+
+**图10**
+
+.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_ACCUSEDOUBLE.png
+
+概要
+~~~~~~~~
+* OP_PUSHDATA1从输入流中拉出1个字节，此为将要读取的数据长度。
+* 此数据始终为194字节，其中4字节为抵押评级人 ID (识别码)，另外190字节为B1B数据。
+* B1B数据为 120 字节标题数据和70字节犯规签名。
+* OP_ACCUSEEDOUBLE使用数据创建B1B并检查ID。
+* B1B指向共同区块，它有后续区块B1A。
+* 如果指控有效，则此操作不会返回任何东西到堆栈上；如果指控无效，则会失败。
+* 只有PUBKEY目的地可接受。这是一个效率考虑因素，因为产生的输出计划在执行指控时立即花费。
+
+CScript模板 (C程序模板)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    CScript() << OP_PUSHDATA1 << OP_ACCUSEDOUBLE << OP_PUBKEY << OP_CHECKSIG
+
+Enum 名称 (列举名称)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    TX_ACCUSEDOUBLE
+
+ScriptSig (程序签名)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    <sig>
+
+附录
+======
+
+加权推导函数
+----------------
+
+如下函数 `uisqrt` 全面描述了如何从抵押评级人生成的净区块中计算得到权重。
+
+编码有python（为了可读性）和C++两类。函数 `uisqrt` 要求n为未签署 `int`，有对应于 `uint32_t` （C++编写）的限制。因此，未检查负数。为进行比较，给出了两个python函数。第一个是简单改编JavaScript函数得到的，描述在`here<https://www.akalin.com/computing-isqrt>`_。第二个python函数仅使用整数和按位运算，且最直接用于C++实施的版本。C++ bit_length函数是从 `here<http://graphics.stanford.edu/~seander/bithacks.html#IntegerLogLookup>`_描述的函数修订的。
+
+Python实施
+~~~~~~~~~~~~~~
+
+::
+
+  def uisqrt(n):
+    if n == 0:
+      return 0
+    x = 1 << int(math.ceil(n.bit_length()/2.0))
+    y = (x + (n / x)) >> 1
+    while y < x:
+      x = y
+      y = (x + (n / x)) >> 1
+    return x
+
+  def uisqrt_int(n):
+    if n == 0:
+      return 0
+    b = n.bit_length()
+    x = 1 << (b >> 1)
+    if b ^ x:
+      x <<= 1
+    y = (x + (n / x)) >> 1
+    while y < x:
+      x = y
+      y = (x + (n / x)) >> 1
+    return x
+
+C++ 实施
+~~~~~~~~~~~
+
+::
+
+  const uint8_t bit_length_table[256] =
+          {  255, 0,
+             1,1, 2,2,2,2, 3,3,3,3,3,3,3,3, 4,4,4,4,4,4,4,4,4, 5,5,5,5,5,5,5,
+             5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+             6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+             6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7 };
+
+  uint8_t bit_length(uint8_t v)
+  {
+      return bit_length_table[v];
+  }
+
+  uint32_t bit_length(uint32_t v)
+  {
+      static const uint32_t ones = -1;
+      uint32_t r = 0;
+      if (v & (ones << 16)) { v >>= 16; r += 16; }
+      if (v & (ones <<  8)) { v >>=  8; r +=  8; }
+      return r + (uint32_t) bit_length_table[v];
+  }
+
+  uint32_t uisqrt(uint32_t n)
+  {
+      if (n == 0)
+          return 0;
+      uint32_t b = bit_length(n)
+      uint32_t x = 1 << (b >> 1);
+      if (b ^ x)
+          x <<= 1;
+      uint32_t y = (x + (n / x)) >> 1;
+      while (y < x)
+      {
+          x = y;
+          y = (x + (n / x)) >> 1;
+      }
+      return x;
+  }

@@ -2,7 +2,7 @@
  Stealth Quantum Proof-Of-Stake (qPoS)
 =======================================
 
-© 2018 JAMES STROUD ALL RIGHTS RESERVED
+© 2018, 2019 JAMES STROUD ALL RIGHTS RESERVED
 
 WARNING
 =======
@@ -13,9 +13,9 @@ This document is still a draft. This document and the specification it describes
 Abstract
 ========
 
-This whitepaper describes a novel type of blockchain consensus that will be utilized in Stealth (XST). Consensus in XST will be decided by a round-robin block certification system that is purely economic, where block rewards are results driven. This system, called qPoS (quantum proof-of-stake), has a group of signatories that produce blocks in rounds. Signing privileges are tokenized as digital assets, called stakers. As signatories produce blocks, their stakers gain not only influence on consensus, but also earning capacity. Both increase with the square root of the net number of blocks produced by the staker. Existing stakers are transferrable, and new stakers can be purchased from the blockchain through a process that eliminates the purchasing money from the XST supply.
+This whitepaper describes a novel type of blockchain consensus intended to be utilized in Stealth (currency symbol: XST). Consensus in Stealth will be decided by a round-robin block certification system that is purely economic, where block rewards are results driven. This system, called qPoS (quantum proof-of-stake), has a group of signatories that produce blocks in rounds. Signing privileges are tokenized as digital assets, called stakers. As signatories produce blocks, their stakers gain not only influence on consensus, but also earning capacity. Both increase with the square root of the net number of blocks produced by the staker. Existing stakers are transferrable, and new stakers can be purchased from the blockchain through a process that eliminates the purchasing money from the XST supply.
 
-In qPoS, block signers are queued at the beginning of each round. When a given staker has its turn, the staker has 5 seconds to sign and submit a block to the network. If the staker does not produce the block in this time, it is penalized with a "miss" that reduces by 1 the net number of blocks the staker has signed. Additionally, the staker cannot claim a reward for a missed block and may be subject to termination based on rules described below.
+In qPoS, block signers (stakers) are queued at the beginning of each round. When a given staker has its turn, the staker has five seconds to sign and submit a block to the network. If the staker does not produce the block during this allotted five second interval, the staker is penalized with a "miss" that reduces by one the net number of blocks the staker has signed. Additionally, the staker cannot claim a reward for a missed block and may be subject to termination based on rules described below.
 
 The ruleset for qPoS enforces that stakers will be rewared for not only producing blocks, but for a history of good behavior. Good behavior is quantified by a metric that herein is called "weight". Weight is calculated as the square root of the net number of blocks a staker has produced over its lifetime. This highly economic and results-based system stands in contrast to systems described as delegated proof-of-stake (dPoS). Unless carefully planned and conducted, dPoS signing rights rely on the political standing of the signatories. These political block chain systems are susceptible to corruption in that signatories may gain favor with parties who have overwhelming stake originating from insider status, leading to problems with wealth distribution as well as blockchain performance.
 
@@ -32,9 +32,9 @@ More promising solutions to the scaling problem are varied, and some have potent
 
 NANO, for example, uses a so-called block lattice wherein every node has its own version of the block chain, meaning all copies are legitimate but not necessarily equivalent at any moment. Voting representatives approve transactions. The voting power of a given representative is derived from the total amount of NANO proxied to it. Proxied NANO is spendable, and once spent, the voting power of the NANO becomes automatically proxied by the new owner.
 
-A critical aspect of the NANO protocol is that the task of ordering transactions is required only of nodes that send and receive transactions. A given node only needs to order those specific transactions for which it is responsible. These requirements obviate the need to collate transactions into blocks. Consequently, NANO enables practically unlimited transaction throughput with no transaction fees.
+A critical aspect of the NANO protocol is that the task of ordering transactions is required only of nodes that send and receive transactions. A given node must only order those specific transactions for which it is responsible. These requirements obviate the need to collate transactions into blocks. Consequently, NANO enables practically unlimited transaction throughput with no transaction fees.
 
-On the surface, NANO has one theoretical tradeoff in that voting representatives apparently perform their jobs altruistically. This altruism is limited because running a representative node only costs a few dollars per month, meaning that the potential marketing value of running an prominent representative should more than compensate for the essentially negligible cost of doing so. The performance of NANO's consensus model is promising. The NANO network has been live for well over two years and NANO has been listed on several exchanges. Even though it is a valuable target with a historical market cap as high as $4.5 B, no one has demonstrated a money supply exploit on the NANO protocol.
+On the surface, NANO has one theoretical tradeoff in that voting representatives apparently perform their jobs altruistically. This altruism is limited because running a representative node only costs a few dollars per month, meaning that the potential marketing value of running an prominent representative should more than compensate for the essentially negligible cost of doing so. The performance of NANO's consensus model is promising. The NANO network has been live for well over three years and NANO has been listed on several exchanges. Even though it is a valuable target with a historical market cap as high as $4.5 B, no one has demonstrated a money supply exploit on the NANO protocol.
 
 IOTA has a related, but somewhat different parallelized solution called a tangle. A tangle is a directed acyclic graph (DAG) where new transactions must approve two previous transactions. Approval incorporates a hashcash type proof of work mechanism, giving the legitimacy of the approval process a physical basis. One tradeoff in the IOTA protocol is that any devices creating transactions must (1) have global knowledge of the tangle to validate that a particular transaction does not double spend, (2) collectively have enough computational power to avert a 34% brute force attack. The first requirement can be met by trusted nodes that have enough memory resources to keep track of the global state. The second is somewhat more difficult to meet because the IOT (internet of things) devices are not optimized for energy consuming proof of work calculations. For the time being, IOTA defends against 34% attack by regular publication of checkpoints called "milestones", which are issued by a server called a "coordinator", that is controlled by the IOTA foundation. It is not yet known with certainty that the IOTA network will ever grow large enough such that the centralized coordinator may be abandoned.
 
@@ -56,7 +56,7 @@ In contrast to state ledgers, Bitcoin and many other cryptocurrencies utilize wh
 
 An example is that Alice has a cheque (UTXO) for $10 and needs to send $7 to Bob. Alice signs her $10 cheque (spending it), writes Bob a cheque for $7, and herself a cheque for $3 (which is her "change"). In blockchain parlance, the $10 cheque is an "input" and the $7 and $3 cheques are "outputs". The original input is now split into two outputs. Note that the set of unspent outputs does not necessarily grow every transaction because multiple inputs can be combined in any given transaction.
 
-The principal operational distinction between state ledgers and UTXO ledgers is that the concept of a transaction is fundamentally different between the two. In a state ledger, a transaction specifies a state transition, whereas a transaction in a UTXO ledger may be considered a bearer instrument in that the owner of the instrument may transfer the value of the instrument to another individual, creating a new instrument in the process. This means that the state of a UTXO ledger must be calculated by tallying over all UTXOs, while somehow assigning each UTXO to an account.
+The main operational distinction between state ledgers and UTXO ledgers is that the concept of a transaction is fundamentally different between the two. In a state ledger, a transaction specifies a state transition, whereas a transaction in a UTXO ledger may be considered a bearer instrument in that the owner of the instrument may transfer the value of the instrument to another individual, creating a new instrument in the process. This means that the state of a UTXO ledger must be calculated by tallying over all UTXOs, while somehow assigning each UTXO to an account.
 
 For Bitcoin and similar UTXO ledgers, the task of account assignment can be tricky if not sometimes impossible, because each UTXO does not have a specific owner. Instead UTXOs specify those conditions under which the value the UTXO may be spent. The requirements for spending may be arbitrarily complex, specified in what is known as a spending script. UTXOs may be locked until a future date, require a subset of signatures, or even require the spender to provide a solution to a cryptographic puzzle.
 
@@ -66,11 +66,12 @@ In contrast, no such registration is needed for UTXO ledgers. Additionally, the 
 
 The advantages of state ledgers and UTXO are different but complementary. State ledgers can be highly efficient, while UTXO ledgers offer arbitrarily complex transactions with the potential for cryptographic privacy. The XST staking protocol aims to combine the advantages of both types of ledgers to create a high throughput platform that offers complete privacy.
 
-To do this, XST will have a hybrid ledger, partitioned into two different ledgers that work together. The first partition will be a UTXO ledger that tracks value transfers between XST users. Simply put, if one user sends XST to another user, then this transaction will be recorded in the UTXO ledger. The second partition is a state ledger that tracks stakers. This partition is called the "Staker Registry". The creation of stakers will require their registration in the Staker Registry. As stakers sign blocks, their rewards are reflected in the Staker Registry by incrementing balances. These rewards are denominated in XST, which can be transferred to the UTXO ledger through a special operation called OP_CLAIM, discussed below. The use of a state ledger for staking allows efficient consensus, wherein it is possible for block times to be very fast (5 seconds) and regularly spaced (less than a 2 second variance).
+To do this, XST will have a hybrid ledger, partitioned into two different ledgers that work together. The first partition will be a UTXO ledger that tracks value transfers between XST users. Simply put, if one user sends XST to another user, then this transaction will be recorded in the UTXO ledger. The second partition is a state ledger that tracks stakers. This partition is called the "Staker Registry". The creation of stakers will require their registration in the Staker Registry. As stakers sign blocks, their rewards are reflected in the Staker Registry by incrementing balances. These rewards are denominated in XST, which can be transferred to the UTXO ledger through a special transaction called TX_CLAIM, discussed below. The use of a state ledger for staking allows efficient consensus, wherein it is possible for block times to be very fast (5 seconds) and regularly spaced (less than a 1 second standard deviation in block spacings).
 
-The two component ledgers of the hybrid interface with two operations, OP_PURCHASE, and OP_CLAIM. OP_PURCHASE is the operation wherein an XST holder may purchase a staker from the network using funds from the UTXO register. This operation destroys XST and creates a staker. OP_CLAIM is the operation where a staker owner transfers XST rewards from the Staker Registry to the UTXO ledger.
+The two component ledgers of the hybrid interface through two operations, OP_PURCHASE, and OP_CLAIM. OP_PURCHASE is the operation wherein an XST holder may purchase a staker from the network using funds from the UTXO register. This operation destroys XST and creates a staker. OP_CLAIM is the operation where a staker owner transfers XST rewards from the Staker Registry to the UTXO ledger.
 
 The remaining part of this whitepaper describes the XST consensus protocol in technical detail.
+
 
 Staker Rules
 ============
@@ -79,73 +80,95 @@ Stakers are subject to the following rules:
 
 1. Anyone can buy a staker from the block chain at any time.
 2. Stakers are bought with XST that is permanently removed from the money supply upon execution of the purchase.
-3. Stakers cost (floor(supply/1e6) * 2000) XST, making the maximum number of stakers about 500. For example if the money supply is about 27.5 M XST, then the price for a staker is 54,000 XST (27 * 2000).
+3. Stakers cost P = M*floor(log2(42+N))/4000 + 200N, where M is the money supply and N is the number of extant stakers. In other words, the price of the first staker bought will be calculated with N=0. The log2 term is log base 2. For example, the first staker will therefore cost 38,750 XST if the money supply is 31,000,000 XST.
 4. Stakers can not be liquidated to XST through the blockchain, but they are transferrable, allowing for owners to liquidate them through private sales.
-5. All stakers are not equal. They gain consensus influence and reward potential as they produce new blocks. Both increasing with the square root of the number of blocks they have produced, and decrease with the square root of the number of blocks missed. This dependence on the net number of blocks produced means that a history of good behavior is strongly incentivized.
+5. All stakers are not equal. They gain consensus influence and reward potential as they produce new blocks. Both influence and rewards increase with the square root of the net number of blocks they have produced. This dependence on the net number of blocks produced means that a history of good behavior is strongly incentivized.
 6. Staking occurs in rounds, where each active staker produces one block per round. As described below, stakers can be terminated. Terminated stakers are permanently barred from producing blocks.
 7. Rewards are weighted according to the integer part of the square root of the net total blocks produced during the lifetime of a staker. The implementation of the square root function is described below. This implementation is chosen for efficiency, platform independence, and consensus-friendliness in that it does not rely on floating point arithmetic.
 8. The minimum weight for a staker is 1.
-9. Inflation is 1%, instantaneous, compounded every round. The reward for a staker is assigned according to the formula w * R / W, where w is the staker's weight, R is the total rewards to be distributed for the given round, and W is the sum of all stakers' weights. If 60 stakers exist, a 1% inflation rate means each staker will earn about 8% per year on the initial price. If 30 stakers exist, each staker will earn about 16% on the initial price. Since these are excellent rates of return for any asset, it is expected that between 30 and 60 or more stakers will be active at any time.
-10. Rewards for a round are calculated according to the formula S * R / (100 * Y), where S is the money supply at the start of the round, R is the number of stakers in the round, and Y is the number of blocks in a year, given 5 second blocks. The 100 in the denominator is the reciprocal of 1%.
-11. Because rewards are recalculated each round, all stakers get exactly the same weighted reward in a given round. There is no benefit to being first or last in a round.
-12. The order of each round is determined by hash of previous block. To make it difficult to influence ordering, hash of the block immediately preceding a round is hashed using 16 rounds of scrypt to seed a Mersenne twister pseudo random number generator (MT-PRNG) that assigns the ordering by shuffle.
-13. XST owners may vote to disable misbehaving stakers. To remove a staker, at least 33% of XST must vote and of that 33% at least 51% must vote for removal (meaning that the minimum to remove a staker must be 16.83% of all XST). Votes will tallied every 120960 blocks (7 days), automatically. If at least 33% of all XST does not vote, then no stakers are removed. The XST represented by the buy price of a staker is not eligible to vote.
+9. The inflation rate is 1% of the total money supply per annum, compounded every round. The reward for a staker is assigned according to the formula w * R / W, where w is the staker's weight, R is the total rewards to be distributed for the given round, and W is the sum of all stakers' weights. If 60 stakers exist, a 1% inflation rate means each staker will earn about 8% per year on the initial price. If 30 stakers exist, each staker will earn about 16% on the initial price. Since these rates represent excellent return for any asset, it is expected that between 30 and 60 or more stakers will be active at any time.
+10. Rewards for a round are calculated according to the formula M*n/(100*Y), where M is the money supply at the start of the round, n is the number of stakers in the round, and Y is the number of blocks in a year, given 5 second blocks. The 100 in the denominator is the reciprocal of 1%.
+11. Because rewards are recalculated each round, all stakers get exactly the same weighted reward in a given round. Specifically, there is no benefit to being first or last in a round.
+12. The order of each round is determined by nested hashing of the last block of the previous round. To make it difficult to influence ordering, the hash of the block immediately preceding a round is further hashed using 16 rounds of X13 to seed a Mersenne twister pseudo random number generator (MT-PRNG) that assigns the ordering by shuffle.
+
+
+Key Data Structures
+===================
+
+Understanding qPoS requires familiarity with its hierarchy of data structures, consisting of the registry at the top. The registry contains and controls the stakers, the queue, and a ledger of balances.
+
+Stakers
+-------
+
+Stakers are unique assets authorized to sign blocks according to the qPoS scheduled block production protocol. The most critical data elements of stakers are the three authorities (owner, delegate, and controller) discussed below.
+
+Stakers are identified by unique positive integers, starting with 1 and assigned sequentially. Each new staker will be assigned the lowest unused identifier. Identifiers cannot be reused, so must be unique among active stakers.
+
+Stakers are also identified by a perpetually unique alias, which allows for more user friendly software interfaces, such as blockchain browsers.
+
+Stakers can be created and disqualified at any time. Disqualified stakers are deleted from the registry at the end of each round.
+
+The Registry
+------------
+
+The registry stores stakers, which are added to the registry upon their creation (purchase from the block chain) and deleted from the registry when they are disqualified. To encourage rapid withdrawal of earnings upon disqualification, the balances of terminated stakers and their delegates (discussed below) will be reduced by 1/310*10^9 (one 310 billionth) of the block reward every round. For example, if the money supply is 31 million, then the balances of any terminated stakers will be reduced by 0.0001 XST every round.
+
+The registry allows for account-based optimizations of block signing and the assignment of block rewards. For example, the block signature does not need to include the public key, which is a minimum of 21 bytes. Only 4 bytes are needed for a reference to the staker's unique ID in the registry.
+
+The Staker Queue
+----------------
+
+Derived from the registry is a simple vector (list-type data structure) of identifiers of active stakers. This vector is first sorted in ascending order of staker ID, then shuffled using a deterministic MT-PRNG to obtain the staker queue for a given round. The queue, therefore, is essentially this vector that holds the shuffled stakers for the current round. The queue is created at the beginning of each round. Along with the queue is a simple index that points to the current slot. This index is 0 at the beginning of a round incremented *after* each 5 second slot, whether or not a block was produced during that period. A slot is not complete until the registry is updated. When the index is equal to the length of the queue, the round is over, the queue for the next round is generated, and the index reset to 0.
+
+The Registry Ledger
+-------------------
+
+To significantly reduce unspent outputs that bloat the blockchain, block rewards are added to the ledger in the staker registry. The minimum claim will be 1 day of block rewards, meaning an account in the ledger may not make a claim more frequently than once per day. Claims create new unspent transaction outputs (UTXOs) on the blockchain.
+
+These optimizations allow for very rapid blocks, minimal resource usage of empty blocks, and a smaller UTXO set that is not polluted with block rewards.
 
 
 Price Discovery
 ================
 
-Although the purchase price of a staker is essentially fixed, the sale of stakers can be thought of as a reverse auction wherein staker buyers sell a fixed amount XST for a varying fraction of the reward pool. Each additional staker further divides the reward pool, lowering the selling price of XST relative to the rewards. Because this type of auction can have open bidding, it can be conducted entirely on the XST block chain without the need for escrow, elaborate cryptographic schemes to hide bids, or tranches. Since bids are binding, this type of auction will reliably find the market price for the reward pool, as valued in XST.
+Although the purchase price of a staker is essentially fixed, the sale of stakers can be thought of as a reverse auction wherein staker buyers sell a fixed amount XST for a varying fraction of the reward pool. Each additional staker further divides the reward pool, lowering the selling price of XST relative to the rewards. Because a reverse auction can have open bidding, it can be conducted entirely on the XST block chain without the need for escrow, elaborate cryptographic schemes to hide bids, or tranches. Since bids are binding, this type of auction will reliably find the market price for the reward pool, as valued in XST.
 
 
 Stake Weight
 ============
 
-The winning chain shall be decided by a weighted participation score, called trust. Weighting is calculated as the integer part of the square root of the net number of total blocks minted by the staker prior to the current round. The square root is taken as `described <https://www.akalin.com/computing-isqrt>`_. Source code and notes are given in the Appendix herein. For each block, the weight of the staker that produces the block is added to the prior block's trust score. The chain with the highest trust, and that also conforms to all aspects of the protocol, will be the winning chain. Signatories are expected to produce blocks on the most trusted chain based on `Schelling point game theory <https://en.wikipedia.org/wiki/Focal_point_(game_theory)>`_. In other words, except for a pentalty for missing blocks, there is no mandated penalty for signatories that produce blocks on chains that do not win. The reason is that all chains may not be known to all signatories at all times.
+In the case of forks, the winning chain shall be decided by a weighted participation score, called chain trust. Weighting is calculated as the integer part of the square root of the net number of total blocks minted by the staker prior to the current round. The square root is taken as `described <https://www.akalin.com/computing-isqrt>`_. Source code and notes are given in the Appendix herein. For each block, the weight of the staker that produces the block is added to the prior block's trust score. The chain with the highest trust, and that also conforms to all aspects of the protocol, will be the winning chain. Signatories are expected to produce blocks on the most trusted chain based on `Schelling point game theory <https://en.wikipedia.org/wiki/Focal_point_(game_theory)>`_. In other words, except for a pentalty for missing blocks, there is no mandated penalty for signatories that produce blocks on chains that do not win. The reason is that all chains may not be known to all signatories at all times.
 
 
-Data Structures
+Staker Authorities
+==================
+
+Stakers have three separable authorities, assigned by the public key of the secp256k1 cryptography system. The three authorities are owner, delegate, and controller. The owner authority allows for transfer of ownership and the assignment of delegate and controller authorities.
+
+The delegation key gives block signing authority, allowing for owners to outsource staker operation to third parties. Owners may assign delegation authority at any time, permitting revocation of block signing rights if necessary. Owners may also share revenues with delegates, and the qPoS protocol will manage any payouts, making delegation fully trustless and hassle free for both owner and delegate.
+
+The controller key allows for a staker to be temporarily disabled. A disabled staker will not be assigned slots in new queues, and will neither be penalized for missing blocks, nor compensated for producing blocks. Stakers may be disabled and enabled at any time.
+
+
+Reward Balances
 ===============
 
-Staker Registry
----------------
-
-Stakers will be stored in a registry. Stakers are added to the registry upon creation (purchase from the block chain) and deleted from the registery when they are both terminated and have a 0 balance. To encourage rapid withdrawal upon termination, the balance of terminated stakers will be reduced by 1/10 of the block reward every round. For example, if the block reward for a round is 0.001 XST, then the balances of any terminated stakers will be reduced by 0.0001 XST. Stakers will be assigned the lowest unused identifier. Identifiers can be reused, but must be unique among active stakers.
-
-Each entry in the registry will have the following data structure::
-
-    Key: identifier (uint32_t)
-    Value: Object
-        active: bool
-        recent_blocks_missed: vector of int
-        balance: int64_t
-        pubkey: uint256
-        blocks_produced_total: int
-        blocks_missed_total: int
-
-The `active` property indicates whether a staker is active or not.
-
-Stakers are created, terminated, and removed from the registry constantly.
-
-The registry allows account-based optimizations of block signing and the assignment of block rewards. For example, the block signature does not need to include the public key, which is a minimum of 21 bytes. Only 4 bytes are needed for a reference to the staker's unique ID in the registry. The block signature will have a standard structure of 4 bytes for the staker ID followed by the 70 byte signature.
-
-To significantly reduce unspent outputs, block rewards are added to staker accounts in the staker registry. The minimum claim will be 2 days of block rewards at the reward level and active staker count at the time that the claim is executed. Claims will create new unspent transaction outputs (UTXOs).
-
-These optimizations allow for very rapid blocks, minimal resource usage of empty blocks, and a highly reduced UTXO set that is not polluted with block rewards.
-
-Staker Queue
-------------
-
-Derived from the registry is a simple vector of identifiers of active stakers. This vector is first sorted in ascending order, then shuffled using a deterministic MT-PRNG to obtain the staker queue for a given round. The staker queue is a vector that holds the shuffled stakers for the current round. It is created at the beginning of each round. Along with the queue is a simple index that points to the current staker. This index is 0 at the beginning of a round incremented *after* each 5 second block period, whether or not a block was produced during that period. A block period is not complete until the Registry is updated. When the index is equal to the length of the queue, the round is over, the queue for the next round is calculated, and the index set to 0.
-
+All block rewards are kept in an account-based ledger called the registry ledger. Accounts are assigned by public key. This system keeps balances separate from the staker data structures. Because of this separation, stakers may be deleted permanently from the registry, saving RAM storage resources. This separation also makes possible delegation and automatic delegate payouts.
 
 
 Misbehavior of Stakers
 ======================
 
-Forks may result in or be the result of extraneous production and double production. Extraneous production is when a signatory produces blocks on two different chains, where these blocks do not directly fork the chain. Extraneous production creates orphaned blocks (called orphans) relative to a chain to which the signatory has not committed. A signatory is committed to a chain if the signatory has produced blocks on the chain in two different rounds. Extraneous production will result in a ban on chains to which the signatory has not committed.
+Stakers may misbehave in two ways. The first is to produce blocks early such that the staker immediatly prior (the predecessor) in the queue is skipped. This early production is called a timestamp attack. The second way to misbehave is to purposefully cause forks.
+
+Forks may result in (or be the result of) extraneous production and double production. Extraneous production is when a signatory produces blocks on two different chains, where these blocks do not directly fork the chain. Extraneous production creates orphaned blocks (called orphans) relative to a chain to which the signatory has not committed. A signatory is committed to a chain if the signatory has produced blocks on the chain in two different rounds. Extraneous production will result in a ban on chains to which the signatory has not committed.
 
 Double production is different from extraneous production in that double production directly forks a chain and will subject a staker to an immediate ban on all chains.
+
+Timestamp Attacks
+-----------------
+
+Stakers will be discouraged from timestamp attacks by the threat of permanent disqualification. The registry will keep track of the number of missed blocks by each staker's immediate predecessor in the queue. If a staker's predecessors have missed more than 8 standard deviations from the average of all stakers' predecessors over the last 4096 blocks, then a staker will be disqualified and permanently deleted.
 
 Extraneous Production
 ---------------------
@@ -242,223 +265,254 @@ Because it is exceedingly easy to prevent double signing and this behavior neces
 Reorganization
 ==============
 
-The stateful nature of the registry, described above, precludes chain reorganizations at arbitrary blocks. A reorganization is when a client switches to another chain on a fork. To switch, a client must reindex the chain starting from the most recent registry snapshot that precedes the most recent common block. The reference implementation of the client will take snapshots approximately every hour, at the beginning of the round that immediately follows blocks with heights evenly divisible by 720. To reindex, a client must find the most recent common block then backtrack to the most recent snapshot of the registry that precedes the common block. The snapshot database will be kept small by pruning snapshots older than 4 days.
+The stateful nature of the registry, described above, precludes chain reorganizations at arbitrary blocks. A reorganization is when a client switches to another chain on a fork. To switch, a client must replay the chain starting from the most recent registry snapshot that precedes the most recent common block. The reference implementation of the client will take snapshots approximately every hour, at the beginning of the round that immediately follows blocks with heights evenly divisible by 720. To replay, a client must find the most recent common block then backtrack to the most recent snapshot of the registry that precedes the common block. The snapshot database will be kept small by pruning snapshots older than 2 days.
+
+Replay is very fast and computationally light because instructions for all state changes to the registry for every block are stored in RAM in data structures known as block indices. RAM storage eliminates the need for disk access, which is very slow by comparison. In other words, blocks do not have to be read from disk, nor their transactions parsed, in order to replay the registry.
 
 
 Implementation
 ==============
 
-To support qPoS, several new opcodes will be added to the scripting language:
+To support qPoS, several new opcodes will be added to the scripting language (called "Script"). Except for OP_CLAIM, all opcodes create non-spendable outputs. The scripting language is used for two reasons. First, the transaction script is a natural place to add information to a transaction, with precedence in OP_RETURN, which has historically been used for this purpose. Second, the scripting language comes with a validation engine that can be co-opted for qPoS instructions.
 
-1. Purchase of stakers: OP_PURCHASE
-2. Claim block rewards: OP_CLAIM
-3. Transfer staker: OP_SETSTAKERPUBKEY
-4. Accuse of extraneous production: OP_ACCUSEEXTRANEOUS
-5. Accuse of double production: OP_ACCUSEDOUBE
+Each qPoS opcode corresponds to a transaction type with a corresponding template that can be validated by the existing Script interpreter. Names of the transaction types mirror the names of the opcodes, except for the prefix. For example the transaction name corresponding to OP_CLAIM is TX_CLAIM.
 
-As part of the output spending script, these opcodes are executed on the Staker Registry when they are spent. For example, the OP_PURCHASE opcode is used to purchase a staker. The structure of the spending script indicates to which pubKey the staker is assigned. This information is added to the Staker Registry when this transaction is spent by the recipient. Note that in this scheme, the introduction of an operation to the blockchain (e.g. OP_PURCHASE) and the execution of the operation to cause the state change occur in two different transactions. This decoupling is a necessity of co-opting the existing scripting engine to process state changes on the Staker Registry.
+The qPoS transaction types are:
+
+1. TX_PURCHASE1: Purchase a staker, setting all authorities to the same public key.
+2. TX_PURCHASE3: Purchase a staker, setting all authorities to potentially different keys, and also designating a delegate payout.
+3. TX_SETOWNER: Transfer staker ownership.
+5. TX_SETDELEGATE: Assign the staker delegate and also specify the delegate payout.
+6. TX_SETCONTROLLER: Assign the staker controller.
+7. TX_ENABLE: Enable a staker.
+8. TX_DISABLE: Disable a staker.
+9. TX_CLAIM: Claim all or part of a balance from the registry ledger.
+4. TX_ACCUSEEXTRANEOUS: Accuse a staker of extraneous production. (Not implemented yet.)
+5. TX_ACCUSEDOUBLE: Accuse a staker of double production. (Not implemented yet.)
+
+The scripts of qPoS transaction types listed above are not executed by the scripting interpreter like normal scripts. The exception is the TX_CLAIM script, that ignores the beginning of the script up to and including the OP_CLAIM opcode.
 
 
-OP_PURCHASE
+QPoS Transaction Script Templates
+=================================
+
+QPoS transactions are not prunable and only TX_CLAIM is spendable. Staker IDs are 4 bytes. Public keys (pubKeys) are 33 byte compressed keys. All amounts are big endian.
+
+TX_PURCHASE1
+------------
+
+Summary
+~~~~~~~
+
+Buy a staker, all 3 keys are the same.
+
+For both TX_PURCHASE1 and TX_PURCHASE3, the name is 16 bytes and zero padded at the end because canonical pushes enforce data sizes less than OP_PUSHDATA1 (opcode 76, 0x4c) to be fixed width.
+
+Structure
+~~~~~~~~~
+
+The pushdata size parameter is 57. The amount is 8 bytes.
+
+::
+
+  [size, data(amount, pubKey, name), OP_PURCHASE1]
+
+
+CScript Template
+~~~~~~~~~~~~~~~~
+
+::
+
+  CScript() << OP(0x39) << OP_PURCHASE1
+
+
+TX_PURCHASE3
+------------
+
+Summary
+~~~~~~~
+
+Buy a staker, all 3 keys are potentially unique. The delegate payout (pcm) is a four byte integer representing a fractional number, expressed as percent mille (millipercent).
+
+Structure
+~~~~~~~~~
+
+The pushdata size parameter is 127. The amount is 8 bytes.
+
+::
+
+  [OP_PUSHDATA1, size, data(amount, ownerKey, delegateKey, controllerKey, pcm, name), OP_PURCHASE3]
+
+
+CScript Template
+~~~~~~~~~~~~~~~~
+
+::
+
+  CScript() << OP_PUSHDATA1 << OP_PURCHASE3
+
+
+TX_SETOWNER
 -----------
 
-**Figure 6**
-
-.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_PURCHASE.png
-
 Summary
 ~~~~~~~
-* The pubKey is pushed to the top of the stack, and will be assigned to a new staker.
-* OP_PURCHASE indicates to process the purchase upon spending of the output.
-* If the pubKey is valid, OP_PURCHASE returns nothing to the stack.
-* Only PUBKEY destinations are accepted as an efficiency consideration because the
-resulting output is intended to be spent immediately to execute the purchase.
-* For the Tx of which this output is a part, the total value in must be greater than or
-equal to the total of all output values, the price of all stakers purchased, and fees. 
+
+Assign staker owner key (signatory of the input must match the owner of stakerID).
+
+Structure
+~~~~~~~~~
+
+The pushdata size parameter is 37.
+
+::
+
+  [size, data(stakerID, pubKey), OP_SETOWNER]
 
 CScript Template
 ~~~~~~~~~~~~~~~~
 
 ::
 
-  CScript() << OP_PUBKEY << OP_PURCHASE << OP_PUBKEY << OP_CHECKSIG
+  CScript() << OP(0x25) << OP_SETOWNER
 
-Enum Name
+
+TX_SETDELEGATE
+--------------
+
+Summary
+~~~~~~~
+
+Assign staker delegate key (signatory of input must match owner of stakerID).  Also specify the delegate payout. The delegate payout (pcm) is a four byte integer representing a fractional number, expressed as percent mille (millipercent).
+
+Structure
 ~~~~~~~~~
+
+The pushdata size parameter is 41.
 
 ::
 
-  TX_PURCHASE 
+  [size, data(stakerID, pubKey, pcm), OP_SETDELEGATE]
 
-ScriptSig
-~~~~~~~~~
+CScript Template
+~~~~~~~~~~~~~~~~
 
 ::
 
-  <sig>
+  CScript() << OP(0x29) << OP_SETDELEGATE
 
 
-OP_CLAIM
+TX_SETCONTROLLER
+----------------
+
+Summary
+~~~~~~~
+
+Assign staker controller key (signatory of the input must match the owner of stakerID).
+
+Structure
+~~~~~~~~~
+
+The pushdata size parameter is 37.
+
+::
+
+  [size, data(stakerID, pubKey), OP_SETCONTROLLER]
+
+CScript Template
+~~~~~~~~~~~~~~~~
+
+::
+
+  CScript() << OP(0x25) << OP_SETCONTROLLER
+
+
+TX_ENABLE
+---------
+
+Summary
+~~~~~~~
+
+Enable staker (signatory of input must match owner of stakerID).
+
+Structure
+~~~~~~~~~
+
+The pushdata size parameter is 4.
+
+::
+
+  [size, data(stakerID), OP_ENABLE]
+
+CScript Template
+~~~~~~~~~~~~~~~~
+
+::
+
+  CScript() << OP(0x04) << OP_ENABLE
+
+
+TX_DISABLE
+----------
+
+Summary
+~~~~~~~
+
+Enable staker (signatory of input must match owner of stakerID).
+
+Structure
+~~~~~~~~~
+
+The pushdata size parameter is 4.
+
+::
+
+  [size, data(stakerID), OP_DISABLE]
+
+CScript Template
+~~~~~~~~~~~~~~~~
+
+::
+
+  CScript() << OP(0x04) << OP_DISABLE
+
+
+TX_CLAIM
 --------
 
-**Figure 7**
-
-.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_CLAIM.png
-
 Summary
 ~~~~~~~
-* 0x04 pushes the 4 byte ID onto the stack.
-* OP_CLAIM indicates to claim staker rewards assigned to the staker ID when the transaction spending this output is accepted into the blockchain.
-* OP_CLAIM consumes the ID from the top of the stack.
-* OP_CLAIM returns to the stack the pubKey assigned to the ID when this output is spent.
-* OP_CHECKSIG requires a valid signature for this pubKey, ensuring proper authorization.
-* The claim value must be greater than the minimum claim and equal to or less than the total unclaimed rewards belonging to the staker ID at the time of spending this output, or the unspent output will be considered nonstandard input, causing the transaction to be rejected.
-* The pubKey assigned to the ID at the time of spending receives any value associated with this output. 
- 
+
+Claim rewards from registry ledger. The resulting output is spendable. Only bitcoin-style addresses (pay to pubKey hash) can be used with TX_CLAIM. The input pubKey is spent from registry ledger.
+
+Structure
+~~~~~~~~~
+
+The pushdata size parameter is 41 (33 byte pubKey plus eight byte amount).
+
+::
+
+  [size, data(pubKey, amount), OP_CLAIM, OP_DUP, OP_HASH160, OP_PUBKEYHASH, OP_EQUALVERIFY, OP_CHECKSIG]
 
 CScript Template
 ~~~~~~~~~~~~~~~~
 
 ::
 
-  CScript() << 0x04 << OP_CLAIM << OP_CHECKSIG
-
-Enum Name
-~~~~~~~~~
-
-::
-
-  TX_CLAIM 
-
-ScriptSig
-~~~~~~~~~
-
-::
-
-  <sig>
+  CScript() << OP(0x29) << OP_CLAIM << OP_DUP << OP_HASH160 <<
+                                                 OP_PUBKEYHASH << OP_EQUALVERIFY << OP_CHECKSIG
 
 
-OP_SETSTAKERPUBKEY
-------------------
-
-**Figure 8**
-
-.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_SETSTAKERPUBKEY.png
-
-Summary
-~~~~~~~
-* The pubKey ("new pubKey") that will be assigned to the staker ID will be pushed to the top of the stack.
-* 0x04 pushes the 4 byte ID onto the stack.
-* OP_SETSTAKERPUBKEY indicates to set the ID to the new pubKey if the block with the output is accepted.
-* OP_SETSTAKERPUBKEY consumes both the new pubKey and ID from the top of the stack.
-* OP_SETSTAKERPUBKEY returns to the stack the pubKey ("old pubKey") currently assigned to the ID.
-* OP_CHECKSIG therefore requires a valid signature for the old pubKey, ensuring proper authorization.
-* The old pubKey receives any value associated with this TxOut.
- 
-
-CScript Template
-~~~~~~~~~~~~~~~~
-
-::
-
-  CScript() << OP_PUBKEY << 0x04 << OP_SETSTAKERPUBKEY << OP_CHECKSIG
-
-Enum Name
-~~~~~~~~~
-
-::
-
-  TX_SETSTAKERPUBKEY 
-
-ScriptSig
-~~~~~~~~~
-
-::
-
-  <sig>
-
-
-OP_ACCUSEEXTRANEOUS
+TX_ACCUSEEXTRANEOUS
 -------------------
 
-**Figure 9**
-
-.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_ACCUSEEXTRANEOUS.png
-
-Summary
-~~~~~~~
-* OP_PUSHDATA4 pulls 4 bytes from the input stream, which is the length of data to read.
-* Of this data read, the first 100 bytes are the staker ID and 3 hashes for B1, B2, and B3.
-* Of the remaining, all but the last 4 bytes are chain C1 data.
-* The last 4 bytes indicates the length of C1 data.
-* OP_ACCUSEEXTRANEOUS uses these top 4 bytes to identify the C1 data to create its chain.
-* This operation returns nothing on the stack if the accusation is valid and fails if invalid.
-* C1 blocks are headers only except for blocks B2 and B3, which include signatures.
-* Only PUBKEY destinations are accepted. This is an efficiency consideration because
-the resulting output is intended to be spent immediately to execute the accusation.
- 
-
-CScript Template
-~~~~~~~~~~~~~~~~
-
-::
-
-  CScript() << OP_PUSHDATA4 << OP_ACCUSEEXTRANEOUS << OP_PUBKEY << OP_CHECKSIG
-
-Enum Name
-~~~~~~~~~
-
-::
-
-  TX_ACCUSEEXTRANEOUS 
-
-ScriptSig
-~~~~~~~~~
-
-::
-
-  <sig>
+Not implemented yet.
 
 
-OP_ACCUSEDOUBLE
+TX_ACCUSEDOUBLE
 ---------------
 
-**Figure 10**
-
-.. image:: https://raw.githubusercontent.com/StealthSend/XSTDocImages/master/qPoS/OP_ACCUSEDOUBLE.png
-
-Summary
-~~~~~~~
-* OP_PUSHDATA1 pulls 1 byte from the input stream, which is the length of data to read.
-* This data is always 194 bytes, which is 4 bytes for the staker ID plus 190 bytes of B1B data.
-* B1B data is 120 bytes of header data and the 70 byte offending signature.
-* OP_ACCUSEEDOUBLE creates B1B from data and checks the ID.
-* B1B points to CB, which has as its successor B1A.
-* This operation returns nothing on the stack if the accusation is valid and fails if invalid.
-* Only PUBKEY destinations are accepted. This is an efficiency consideration because
-the resulting output is intended to be spent immediately to execute the accusation.
-
-
-CScript Template
-~~~~~~~~~~~~~~~~
-
-::
-
-  CScript() << OP_PUSHDATA1 << OP_ACCUSEDOUBLE << OP_PUBKEY << OP_CHECKSIG
-
-Enum Name
-~~~~~~~~~
-
-::
-
-  TX_ACCUSEDOUBLE 
-
-ScriptSig
-~~~~~~~~~
-
-::
-
-  <sig>
+Not implemented yet.
 
 
 Appendix
@@ -507,38 +561,50 @@ C++ Implementation
 ::
 
   const uint8_t bit_length_table[256] =
-          {  255, 0,
-             1,1, 2,2,2,2, 3,3,3,3,3,3,3,3, 4,4,4,4,4,4,4,4,4, 5,5,5,5,5,5,5,
-             5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
-             6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+          {  255, 1,
+             2,2, 3,3,3,3, 4,4,4,4,4,4,4,4, 5,5,5,5,5,5,5,5,5, 6,6,6,6,6,6,6,
              6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
              7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
              7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
-             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
-             7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7 };
-
-  uint8_t bit_length(uint8_t v)
-  {
-      return bit_length_table[v];
-  }
+             8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+             8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+             8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+             8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8 };
 
   uint32_t bit_length(uint32_t v)
   {
       static const uint32_t ones = -1;
       uint32_t r = 0;
-      if (v & (ones << 16)) { v >>= 16; r += 16; }
-      if (v & (ones <<  8)) { v >>=  8; r +=  8; }
+      if (v & (ones << 24))
+      {
+          r += 24;
+          v >>= 24;
+      }
+      else if (v & (ones << 16))
+      {
+          r += 16;
+          v >>= 16;
+      }
+      else if (v & (ones <<  8))
+      {
+          r += 8;
+          v >>= 8;
+      }
       return r + (uint32_t) bit_length_table[v];
   }
 
   uint32_t uisqrt(uint32_t n)
   {
       if (n == 0)
+      {
           return 0;
-      uint32_t b = bit_length(n)
+      }
+      uint32_t b = bit_length(n);
       uint32_t x = 1 << (b >> 1);
       if (b ^ x)
+      {
           x <<= 1;
+      }
       uint32_t y = (x + (n / x)) >> 1;
       while (y < x)
       {

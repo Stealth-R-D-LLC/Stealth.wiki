@@ -17,7 +17,7 @@ This whitepaper describes a novel type of blockchain consensus intended to be ut
 
 In qPoS, block signers (stakers) are queued at the beginning of each round. When a given staker has its turn, the staker has five seconds to sign and submit a block to the network. If the staker does not produce the block during this allotted five second interval, the staker is penalized with a "miss" that reduces by one the net number of blocks the staker has signed. Additionally, the staker cannot claim a reward for a missed block and may be subject to termination based on rules described below.
 
-The ruleset for qPoS enforces that stakers will be rewared for not only producing blocks, but for a history of good behavior. Good behavior is quantified by a metric that herein is called "weight". Weight is calculated as the square root of the net number of blocks a staker has produced over its lifetime. This highly economic and results-based system stands in contrast to systems described as delegated proof-of-stake (dPoS). Unless carefully planned and conducted, dPoS signing rights rely on the political standing of the signatories. These political block chain systems are susceptible to corruption in that signatories may gain favor with parties who have overwhelming stake originating from insider status, leading to problems with wealth distribution as well as blockchain performance.
+The ruleset for qPoS enforces that stakers will be rewared for not only producing blocks, but for a history of good behavior. Good behavior is quantified by a metric that herein is called "weight". Weight is calculated as the square root of the net number of blocks a staker has produced over its lifetime. This highly economic and results-based system stands in contrast to systems described as delegated proof-of-stake (dPoS). Unless carefully planned and conducted, dPoS signing rights rely on the political standing of the signatories. These political blockchain systems are susceptible to corruption in that signatories may gain favor with parties who have overwhelming stake originating from insider status, leading to problems with wealth distribution as well as blockchain performance.
 
 
 Introduction
@@ -30,7 +30,7 @@ A central challenge of cryptocurrencies like Bitcoin is to support enough transa
 
 More promising solutions to the scaling problem are varied, and some have potential to be very successful. Of note are projects like NANO (formerly RaiBlocks), IOTA, BitShares, and Ardor. Each offers a slightly different approach to scaling.
 
-NANO, for example, uses a so-called block lattice wherein every node has its own version of the block chain, meaning all copies are legitimate but not necessarily equivalent at any moment. Voting representatives approve transactions. The voting power of a given representative is derived from the total amount of NANO proxied to it. Proxied NANO is spendable, and once spent, the voting power of the NANO becomes automatically proxied by the new owner.
+NANO, for example, uses a so-called block lattice wherein every node has its own version of the blockchain, meaning all copies are legitimate but not necessarily equivalent at any moment. Voting representatives approve transactions. The voting power of a given representative is derived from the total amount of NANO proxied to it. Proxied NANO is spendable, and once spent, the voting power of the NANO becomes automatically proxied by the new owner.
 
 A critical aspect of the NANO protocol is that the task of ordering transactions is required only of nodes that send and receive transactions. A given node must only order those specific transactions for which it is responsible. These requirements obviate the need to collate transactions into blocks. Consequently, NANO enables practically unlimited transaction throughput with no transaction fees.
 
@@ -46,13 +46,13 @@ The most important consideration of dPoS is that stake-weighted witness voting m
 Using a Hybrid Ledger to Improve Economics and Throughput
 ---------------------------------------------------------
 
-Distributed ledgers with very high throughput, like NANO and BitShares, track value using an account registry, where each registered account has an associated balance. These types of ledgers are called "state ledgers" herein. In a state ledger, a transfer simply means that one account is debited the amount of the transfer, while a different account is credited an equivalent or smaller amount. Any difference between debits and credits is taken as a transaction fee by the transaction processor. Each transfer can be considered a "state transition", that changes the state of the ledger. Upon the inclusion of any given block to the block chain, a state ledger has a specific state. In this context, the word "state" refers to the state of all balances of all accounts in the ledger.
+Distributed ledgers with very high throughput, like NANO and BitShares, track value using an account registry, where each registered account has an associated balance. These types of ledgers are called "state ledgers" herein. In a state ledger, a transfer simply means that one account is debited the amount of the transfer, while a different account is credited an equivalent or smaller amount. Any difference between debits and credits is taken as a transaction fee by the transaction processor. Each transfer can be considered a "state transition", that changes the state of the ledger. Upon the inclusion of any given block to the blockchain, a state ledger has a specific state. In this context, the word "state" refers to the state of all balances of all accounts in the ledger.
 
 To make a concrete example of the concepts of "state" and "state transition", imagine a state ledger with two accounts, Alice and Bob, with $100 and $50 balances, respectively. The state of this ledger could be expressed succinctly as: Alice=100,Bob=50. If Bob sends $10 to Alice, then the state ledger undergoes a state transition that could be expressed as: Alice[+10],Bob[-10]. And the new state would be: Alice=110,Bob=40.
 
 State ledgers are efficient in that all account balances reside in a single data structure that changes every block. Because a state ledger stores only account balances, the ledger data structure itself is not a historical record of transactions, although the history is recorded in the blockchain as a series of state transitions. Note that it is only necessary that the blockchain stores state transitions, with no need to store any state information. The state at any time may be reconstructed by replaying the state transitions.
 
-In contrast to state ledgers, Bitcoin and many other cryptocurrencies utilize what is known as a UTXO (unspent transaction output) ledger. A UTXO ledger works somewhat like traveler's cheques, where unremitted cheques may be spent buy the addressee. Each cheque is analogous to a UTXO. A cheque (or UTXO) is spent by signing it, rendering it unspendable (unable to be spent). The spender then writes new cheques addressed to recipients, and totalling the amount spent (ignoring fees, which will not be considered for this discussion).
+In contrast to state ledgers, Bitcoin and many other cryptocurrencies utilize what is known as a UTXO (unspent transaction output) ledger. A UTXO ledger works somewhat like traveler's cheques, where unremitted cheques may be spent by the addressee. Each cheque is analogous to a UTXO. A cheque (or UTXO) is spent by signing it, rendering it unspendable (unable to be spent). The spender then writes new cheques addressed to recipients, and totaling the amount spent (ignoring fees, which will not be considered for this discussion).
 
 An example is that Alice has a cheque (UTXO) for $10 and needs to send $7 to Bob. Alice signs her $10 cheque (spending it), writes Bob a cheque for $7, and herself a cheque for $3 (which is her "change"). In blockchain parlance, the $10 cheque is an "input" and the $7 and $3 cheques are "outputs". The original input is now split into two outputs. Note that the set of unspent outputs does not necessarily grow every transaction because multiple inputs can be combined in any given transaction.
 
@@ -78,7 +78,7 @@ Staker Rules
 
 Stakers are subject to the following rules:
 
-1. Anyone can buy a staker from the block chain at any time.
+1. Anyone can buy a staker from the blockchain at any time.
 2. Stakers are bought with XST that is permanently removed from the money supply upon execution of the purchase.
 3. Stakers cost P = M*floor(log2(42+N))/4000 + 200N, where M is the money supply and N is the number of extant stakers. In other words, the price of the first staker bought will be calculated with N=0. The log2 term is log base 2. For example, the first staker will therefore cost 38,750 XST if the money supply is 31,000,000 XST.
 4. Stakers can not be liquidated to XST through the blockchain, but they are transferrable, allowing for owners to liquidate them through private sales.
@@ -111,7 +111,7 @@ Stakers can be created and disqualified at any time. Disqualified stakers are de
 The Registry
 ------------
 
-The registry stores stakers, which are added to the registry upon their creation (purchase from the block chain) and deleted from the registry when they are disqualified. To encourage rapid withdrawal of earnings upon disqualification, the balances of terminated stakers and their delegates (discussed below) will be reduced by 1/310*10^9 (one 310 billionth) of the block reward every round. For example, if the money supply is 31 million, then the balances of any terminated stakers will be reduced by 0.0001 XST every round.
+The registry stores stakers, which are added to the registry upon their creation (purchase from the blockchain) and deleted from the registry when they are disqualified. To encourage rapid withdrawal of earnings upon disqualification, the balances of terminated stakers and their delegates (discussed below) will be reduced by 1/310*10^9 (one 310 billionth) of the block reward every round. For example, if the money supply is 31 million, then the balances of any terminated stakers will be reduced by 0.0001 XST every round.
 
 The registry allows for account-based optimizations of block signing and the assignment of block rewards. For example, the block signature does not need to include the public key, which is a minimum of 21 bytes. Only 4 bytes are needed for a reference to the staker's unique ID in the registry.
 
@@ -131,7 +131,7 @@ These optimizations allow for very rapid blocks, minimal resource usage of empty
 Price Discovery
 ================
 
-Although the purchase price of a staker is essentially fixed, the sale of stakers can be thought of as a reverse auction wherein staker buyers sell a fixed amount XST for a varying fraction of the reward pool. Each additional staker further divides the reward pool, lowering the selling price of XST relative to the rewards. Because a reverse auction can have open bidding, it can be conducted entirely on the XST block chain without the need for escrow, elaborate cryptographic schemes to hide bids, or tranches. Since bids are binding, this type of auction will reliably find the market price for the reward pool, as valued in XST.
+Although the purchase price of a staker is essentially fixed, the sale of stakers can be thought of as a reverse auction wherein staker buyers sell a fixed amount XST for a varying fraction of the reward pool. Each additional staker further divides the reward pool, lowering the selling price of XST relative to the rewards. Because a reverse auction can have open bidding, it can be conducted entirely on the XST blockchain without the need for escrow, elaborate cryptographic schemes to hide bids, or tranches. Since bids are binding, this type of auction will reliably find the market price for the reward pool, as valued in XST.
 
 
 Stake Weight
@@ -192,7 +192,7 @@ In the above diagram, the staker (named SD, for "Staker Double signing") produci
 
 Typically, double production will be detected by a staker (called SW for "Staker on Winning chain") producing on C2 as their main chain. SW will observe B3 as an orphan, then track back along C1 and C2, discovering that B1 was produced before B2 and B3, meaning that SD produced chain (C2) to which it didn't commit. At this point, SW will terminate SD on chain C2. Termination consists of submitting a termination transaction that references B1, B2, and B3. The structure of the termination transaction will indicate that the staker will be terminated from C2. In short, any staker on a chain containing B1 will ban SD from C2.
 
-Since C2 is SW's main chain, there is no need for SW to keep track of the state of stakers on multiple chains. SD will be terminated from SW's main chain (that contains B1). In the case that SW is actually not on the winning chain, SW will need to re-index the block chain. Re-indexing is the process of parsing blocks in the chain, calculating the values of any stateful data structures, and building the block index.
+Since C2 is SW's main chain, there is no need for SW to keep track of the state of stakers on multiple chains. SD will be terminated from SW's main chain (that contains B1). In the case that SW is actually not on the winning chain, SW will need to re-index the blockchain. Re-indexing is the process of parsing blocks in the chain, calculating the values of any stateful data structures, and building the block index.
 
 Given the incentive to stay on the winning chain, the existence of forks should be rare, and it will be possible for all known orphans to be stored for several rounds, after which they may be pruned. Pruning means orphans will be removed from memory and from the block index in the event of reindexing.
 

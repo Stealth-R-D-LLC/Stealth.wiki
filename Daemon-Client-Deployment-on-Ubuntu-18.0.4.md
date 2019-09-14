@@ -18,12 +18,12 @@ sudo reboot
 # install everything except bdb & libevent
 sudo apt-get install wget git cmake autoconf build-essential \
                      openssl libssl-dev doxygen libncurses5-dev \
-                     libreadline6 libreadline6-dev zlib1g-dev \
+                     libreadline7 libreadline-dev zlib1g-dev \
                      tcsh libbz2-dev python-dev libtool \
                      libboost-all-dev libssl-dev libprotobuf-dev \
                      protobuf-compiler pkg-config p7zip-full \
                      libcurl4-openssl-dev unzip curl python-dev \
-                     libxml2-dev libxslt-dev libkrb5-dev
+                     libxml2-dev libxslt1-dev libkrb5-dev
 
 # install bdb
 cd

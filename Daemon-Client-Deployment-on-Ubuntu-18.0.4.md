@@ -47,6 +47,10 @@ cd ~/Deps/stealth
 git clone https://github.com/StealthSend/Stealth.git
 cd Stealth/src
 
+# yes, the following command *should* crash
+# if you are building to a special branch or tag, sub "NONEXTANT"
+git checkout NONEXTANT
+
 make -f makefile.unix
 
 strip StealthCoind

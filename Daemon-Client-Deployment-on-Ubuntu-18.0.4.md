@@ -1,8 +1,8 @@
-These instructions show how to build and deploy the XST client on Ubuntu 16.0.4. The recommended way to synchronize the client is through bootstrap. It is possible to sync much more quickly using a snapshot. Those instructions are elsewhere.
+These instructions show how to build and deploy the XST client on Ubuntu 14.04. The recommended way to synchronize the client is through bootstrap. It is possible to sync much more quickly using a snapshot. Those instructions are elsewhere.
 
 ### Build the Daemon
 
-First, begin with a fresh Ubuntu 16.0.4 install. A good service provider with a great price is [OVH](https://www.ovh.com/us/vps/vps-ssd.xml). The minimum memory requirement as of January 2017 is 2 GB, but 4 GB is recommended.
+First, begin with a fresh Ubuntu 18.04 install. A good service provider with a great price is [OVH](https://www.ovh.com/us/vps/vps-ssd.xml). The minimum memory requirement as of January 2017 is 2 GB, but 4 GB is recommended.
 
 ```
 sudo locale-gen "en_US.UTF-8"

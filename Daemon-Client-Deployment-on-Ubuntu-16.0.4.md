@@ -53,7 +53,6 @@ git checkout NONEXTANT
 
 make -f makefile.unix
 
-strip StealthCoind
 sudo cp StealthCoind /usr/local/bin/StealthCoind
 ```
 

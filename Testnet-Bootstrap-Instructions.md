@@ -36,4 +36,4 @@ Note that the bootstrap can be downloaded manually using https://tinyurl.com/xst
 
 The bootstrap can be downloaded manually using https://tinyurl.com/xst-test-bootstrap
 
-If you want to make your own bootstrap, the linearized hashlist corresponding to this bootstrap is at ttps://tinyurl.com/xst-test-hashlist (md5: 9d7d7b050e99aef5752b1f11b88449d5).
+If you want to make your own bootstrap, the linearized hashlist corresponding to this bootstrap is at https://tinyurl.com/xst-test-hashlist (md5: 9d7d7b050e99aef5752b1f11b88449d5).

@@ -10,8 +10,8 @@ This page has instructions for bootstrapping a testnet daemon. Below the instruc
 
 * `BOOTSTRAP_ID=1Uo1DtwfvNnAQ89tAPRDFWWVuXLMkx6MD`
 * `cd ~/.StealthCoin/testnet`
-* `wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id='${BOOTSTRAP_ID} -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=${BOOTSTRAP_ID}" -O stealth-testnet-bootstrap.tar && rm -rf /tmp/cookies.txt`
-* `tar xvf stealth-testnet-bootstrap.tar`
+* `wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id='${BOOTSTRAP_ID} -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=${BOOTSTRAP_ID}" -O stealth-testnet-bootstrap.7z && rm -rf /tmp/cookies.txt`
+* `7z x stealth-testnet-bootstrap.7z`
 
 ### 3. While you are in your `.StealthCoin/testnet` directory, delete old blockchain files:
 
@@ -34,4 +34,4 @@ This page has instructions for bootstrapping a testnet daemon. Below the instruc
 
 The bootstrap can be downloaded manually using https://tinyurl.com/xst-test-bootstrap
 
-If you want to make your own bootstrap, the linearized hashlist corresponding to this bootstrap is at https://tinyurl.com/xst-test-hashlist (md5: 9d7d7b050e99aef5752b1f11b88449d5).
+If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/xst-test-hashlist (md5: 9d7d7b050e99aef5752b1f11b88449d5).

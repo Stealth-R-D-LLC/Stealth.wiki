@@ -1,3 +1,7 @@
+This page has instructions for bootstrapping a testnet daemon. Below the instructions is specific information about the bootstrap file itself.
+
+## Instructions
+
 ### 1. Stop the daemon
 
 * `StealthCoind stop`
@@ -18,3 +22,18 @@ Note that the bootstrap can be downloaded manually using https://tinyurl.com/xst
 ### 4. Start the daemon
 
 * `StealthCoind`
+
+## Specific Info
+
+### Latest Bootstrap Info
+
+* height: 1,745,500
+* created: 2020 Feb 11 01:03
+* md5: 4d31f99887023ded4b1b7fc041a41bb6
+* sha256: 37da453ebed15ebad737d037f7e060a3e9620d7a1fc5a922dddc809e10253560
+
+### Manual Download
+
+The bootstrap can be downloaded manually using https://tinyurl.com/xst-test-bootstrap
+
+If you want to make your own bootstrap, the linearized hashlist corresponding to this bootstrap is at ttps://tinyurl.com/xst-test-hashlist (md5: 9d7d7b050e99aef5752b1f11b88449d5).

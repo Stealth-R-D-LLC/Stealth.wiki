@@ -1,5 +1,7 @@
 # Instructions to build on OS X
 
+The newest version of this document is at
+https://github.com/StealthSend/Stealth/wiki/Building-the-OS-X-Daemon
 
 ## Commands
 

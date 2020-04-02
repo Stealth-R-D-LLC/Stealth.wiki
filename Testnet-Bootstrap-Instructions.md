@@ -25,13 +25,13 @@ This page has instructions for bootstrapping a testnet daemon. Below the instruc
 
 ### Latest Bootstrap Info
 
-* height: 1,745,500
-* created: 2020 Feb 11 01:03
-* md5: 4d31f99887023ded4b1b7fc041a41bb6
-* sha256: 37da453ebed15ebad737d037f7e060a3e9620d7a1fc5a922dddc809e10253560
+* height: 2,077,000
+* created: 2020 Apr  2 00:33 GMT
+* md5: 162828247f3997f8c6f81db4990ccaaf
+* sha256: b50f62d6c36d7bd60c3bed7128ef500b59f3c3f4e62c6f1c137263594a4ef86c
 
 ### Manual Download
 
 The bootstrap can be downloaded manually using https://tinyurl.com/xst-test-bootstrap
 
-If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/xst-test-hashlist (md5: 9d7d7b050e99aef5752b1f11b88449d5).
+If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/xst-test-hashlist (md5: 6c772fe2f1025cc933eee3e3b1a0b0b8).

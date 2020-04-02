@@ -99,7 +99,7 @@ The following commands also install the Stealth client into `/usr/local/bin`, th
 ```
 mkdir -p ${XSTDIR}
 cd ${XSTDIR}
-git clone clone https://github.com/StealthSend/Stealth.git
+git clone https://github.com/StealthSend/Stealth.git
 cd Stealth/src
 git checkout ${XST_BRANCH}
 export BOOST_LIB_PATH=$BOOST_ROOT/lib

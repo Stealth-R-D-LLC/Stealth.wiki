@@ -83,7 +83,7 @@ BOOSTV=${BOOSTR}.${BOOSTS}.${BOOSTM}
 BUILDDIR=build-xst
 BOOST_ROOT=${DEPS}/boost/boost-xst
 
-mkdir -p ${Deps}/boost
+mkdir -p ${DEPS}/boost
 wget https://sourceforge.net/projects/boost/files/boost/${BOOSTV}/boost_${BOOSTP}.tar.bz2
 tar xvf boost_${BOOSTP}.tar.bz2
 mkdir -p ${BOOST_ROOT}

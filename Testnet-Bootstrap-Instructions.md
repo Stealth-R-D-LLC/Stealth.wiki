@@ -25,10 +25,10 @@ This page has instructions for bootstrapping a testnet daemon. Below the instruc
 
 ### Latest Bootstrap Info
 
-* height: 2,335,300
-* block time: Mon Jun 15 05:22:29 2020 UTC
-* md5: d5368d9ab6118eae3366c6d84d3b92ac
-* sha256: a8f6ba76c5b5743ee95172a5f0dcfcffb6018a19ddd69193abde2204a310e525
+* **height**: 2,335,300
+* **block time**: Mon Jun 15 05:22:29 2020 UTC
+* **md5**: d5368d9ab6118eae3366c6d84d3b92ac
+* **sha256**: a8f6ba76c5b5743ee95172a5f0dcfcffb6018a19ddd69193abde2204a310e525
 
 ### Manual Download
 

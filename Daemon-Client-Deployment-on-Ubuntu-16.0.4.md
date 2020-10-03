@@ -4,6 +4,8 @@ These instructions show how to build and deploy the XST client on Ubuntu 16.0.4.
 
 First, begin with a fresh Ubuntu 16.0.4 install. A good service provider with a great price is [OVH](https://www.ovh.com/us/vps/vps-ssd.xml). The minimum memory requirement as of January 2017 is 2 GB, but 4 GB is recommended.
 
+### Update Apt
+
 ```
 sudo locale-gen "en_US.UTF-8"
 
@@ -11,21 +13,28 @@ sudo apt-get update
 sudo apt-get upgrade
 sudo apt-get dist-upgrade
 sudo reboot
+```
 
-# you will get logged out here, just log back in after a couple of minutes
+You will get logged out here, just log back in after a couple of minutes
 
+### Install Bulk of Dependencies
 
-# install everything except bdb & libevent
+This step installs all dependencies except for bdb, boost, and libevent.
+
+```
 sudo apt-get install wget git cmake autoconf build-essential \
                      openssl libssl-dev doxygen libncurses5-dev \
                      libreadline6 libreadline6-dev zlib1g-dev \
                      tcsh libbz2-dev python-dev libtool \
-                     libboost-all-dev libssl-dev libprotobuf-dev \
+                     libssl-dev libprotobuf-dev \
                      protobuf-compiler pkg-config p7zip-full \
                      libcurl4-openssl-dev unzip curl python-dev \
                      libxml2-dev libxslt-dev libkrb5-dev
+```
 
-# install bdb
+### Install BDB and LibEvent
+
+```
 cd
 mkdir -p ~/Deps/bdb
 cd ~/Deps/bdb
@@ -37,22 +46,56 @@ cd db-4.8.30.NC/build_unix/
 make -j2
 sudo make install
 
-######################################################################
-
-# install libevent
+# libevent
 sudo apt-get install libevent-dev
+```
+### Set Key Environment Variables
 
-mkdir -p ~/Deps/stealth
-cd ~/Deps/stealth
+The two steps following the present step install the boost libraries and also build the Stealth client. This step and the next two should all be executed within the same shell session, meaning it is critical to set the following environment variables first. Note that these instructions build the `qpos-3.0` branch, which is suitable for both mainnet and testnet, but is not stable. The stable branch is `master`, suitable only for mainnet at this time.
+
+```
+DEPS=${HOME}/Deps
+XSTDIR=${DEPS}/stealth
+XST_BRANCH=qpos-3.0
+```
+
+### Build Boost
+
+Unfortunately the boost dependency has periodic updates that break backwards compatibility. For this reason, it is necessary to build a specific version of boost to build the Stealth client, forgoing the boost libraries supplied by the Apt package manager.
+
+```
+# there is no need to modify the following environment variables
+BOOSTR=1
+BOOSTS=65
+BOOSTM=1
+BOOSTP=${BOOSTR}_${BOOSTS}_${BOOSTM}
+BOOSTV=${BOOSTR}.${BOOSTS}.${BOOSTM}
+BUILDDIR=build-xst
+BOOST_ROOT=${DEPS}/boost/boost-xst
+
+mkdir -p ${DEPS}/boost
+wget https://sourceforge.net/projects/boost/files/boost/${BOOSTV}/boost_${BOOSTP}.tar.bz2
+tar xvf boost_${BOOSTP}.tar.bz2
+mkdir -p ${BOOST_ROOT}
+cd boost_${BOOSTP}
+./bootstrap.sh
+./b2 --prefix=$BOOST_ROOT --build-dir=${BUILDDIR} link=static install
+```
+
+### Build The Stealth Client
+
+The following commands also install the Stealth client into `/usr/local/bin`, the recommended location for system-wide accessibility to the executable.
+
+```
+mkdir -p ${XSTDIR}
+cd ${XSTDIR}
 git clone https://github.com/StealthSend/Stealth.git
 cd Stealth/src
-
-# yes, the following command *should* crash
-# if you are building to a special branch or tag, sub "NONEXTANT"
-git checkout NONEXTANT
-
+git checkout ${XST_BRANCH}
+export BOOST_LIB_PATH=$BOOST_ROOT/lib
+export BOOST_INCLUDE_PATH=$BOOST_ROOT/include
+export BOOST_LIB_SUFFIX=
 make -f makefile.unix
-
 sudo cp StealthCoind /usr/local/bin/StealthCoind
 ```
 

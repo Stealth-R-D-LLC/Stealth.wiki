@@ -33,7 +33,8 @@ This step installs all dependencies except for bdb, boost, and libevent.
 sudo apt-get install wget git cmake autoconf build-essential \
                      openssl libssl-dev doxygen libncurses5-dev \
                      libreadline-dev zlib1g-dev \
-                     tcsh libbz2-dev python-dev libtool \libssl-dev libprotobuf-dev \
+                     tcsh libbz2-dev python-dev libtool \
+                     libssl-dev libprotobuf-dev \
                      protobuf-compiler pkg-config p7zip-full \
                      libcurl4-openssl-dev unzip curl python-dev \
                      libxml2-dev libxslt1-dev libkrb5-dev

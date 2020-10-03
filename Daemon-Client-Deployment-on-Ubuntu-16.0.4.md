@@ -11,7 +11,7 @@ These instructions show how to build and deploy the XST client on Ubuntu 16.0.4.
 
 ## Build the Daemon
 
-First, begin with a fresh Ubuntu 16.0.4 install. A good service provider with a great price is [OVH](https://www.ovh.com/us/vps/vps-ssd.xml). The minimum memory requirement as of January 2017 is 2 GB, but 4 GB is recommended.
+First, begin with a fresh Ubuntu 16.0.4 install. A good service provider with a great price is [OVH](https://www.ovh.com/us/vps/vps-ssd.xml). The minimum memory requirement as of October 2020 is 2 GB, but 4 GB is recommended.
 
 ### Update Apt
 

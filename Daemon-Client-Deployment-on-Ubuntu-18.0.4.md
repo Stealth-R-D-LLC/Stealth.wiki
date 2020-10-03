@@ -14,8 +14,6 @@ First, begin with a fresh Ubuntu 18.0.4 install. A good service provider with a 
 
 ### Update Apt
 
-### Update Apt
-
 ```
 sudo locale-gen "en_US.UTF-8"
 

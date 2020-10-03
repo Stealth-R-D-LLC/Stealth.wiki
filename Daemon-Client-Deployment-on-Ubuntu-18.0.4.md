@@ -8,6 +8,12 @@ These instructions show how to build and deploy the XST client on Ubuntu 18.0.4.
 * All commands assume the [bash shell](https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html), which is the default for Ubuntu. Commands are meant to be copy-pastable.
 * For security and stability, we recommend using LTS releases of Ubuntu, of which Ubuntu 18.0.4 is one. See https://wiki.ubuntu.com/Releases.
 
+## Build the Daemon
+
+First, begin with a fresh Ubuntu 18.0.4 install. A good service provider with a great price is [OVH](https://www.ovh.com/us/vps/vps-ssd.xml). The minimum memory requirement as of October 2020 is 2 GB, but 4 GB is recommended.
+
+### Update Apt
+
 ### Update Apt
 
 ```

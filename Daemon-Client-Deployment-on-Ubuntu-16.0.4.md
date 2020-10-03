@@ -58,14 +58,16 @@ sudo make install
 # libevent
 sudo apt-get install libevent-dev
 ```
+
 ### Set Key Environment Variables
 
-The two steps following the present step install the boost libraries and also build the Stealth client. This step and the next two should all be executed within the same shell session, meaning it is critical to set the following environment variables first. Note that these instructions build the `qpos-3.0` branch, which is suitable for both mainnet and testnet, but is not stable. The stable branch is `master`, suitable only for mainnet at this time.
+The two steps following the present step install the boost libraries and also build the Stealth client. This step and the next two should all be executed within the same shell session, meaning it is critical to set the following environment variables first. Note that these instructions build the `master` branch, which is stable but suitable for only mainnet. For testnet, change the branch to `qpos-3.0`, which is unstable but suitable for both mainnet and testnet.
 
 ```
 DEPS=${HOME}/Deps
 XSTDIR=${DEPS}/stealth
-XST_BRANCH=qpos-3.0
+# change following to qpos-3.0 for testnet
+XST_BRANCH=master
 ```
 
 ### Build Boost

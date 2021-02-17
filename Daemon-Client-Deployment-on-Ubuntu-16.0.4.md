@@ -65,6 +65,7 @@ The two steps following the present step install the boost libraries and also bu
 
 ```
 DEPS=${HOME}/Deps
+cd ${DEPS}
 XSTDIR=${DEPS}/stealth
 # change following to qpos-3.0 for testnet
 XST_BRANCH=master

@@ -85,6 +85,7 @@ BUILDDIR=build-xst
 BOOST_ROOT=${DEPS}/boost/boost-xst
 
 mkdir -p ${DEPS}/boost
+cd ${DEPS}
 wget https://sourceforge.net/projects/boost/files/boost/${BOOSTV}/boost_${BOOSTP}.tar.bz2
 tar xvf boost_${BOOSTP}.tar.bz2
 mkdir -p ${BOOST_ROOT}

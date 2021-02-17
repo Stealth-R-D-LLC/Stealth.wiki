@@ -14,7 +14,7 @@ https://github.com/StealthSend/Stealth/wiki/Building-the-OS-X-Daemon
 ## System Library Paths
 
 In later versions of OS X (e.g. Mojave and Catalina),
-is may be necessary to specify paths to the system libraries:
+it may be necessary to specify paths to the system libraries:
 
 ```bash
 CFLAGS="-isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"

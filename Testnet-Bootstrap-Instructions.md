@@ -25,14 +25,14 @@ This page has instructions for bootstrapping a testnet daemon. Below the instruc
 
 ### Latest Bootstrap Info
 
-* **height**: 4,284,400
-* **block time**: Fri Mar 5 11:06:54 2021 UTC
-* **block hash**: `73eacf2b2a65c23b6637db0b4d4234bc40a5e0aa94d4b8c29ee5a5008fa927b5`
-* **md5**: `33295e3bb34dee7f83ae5871908e83bd`
-* **sha256**: `645ad2f5b73f48b305d07c272dda9fd1f677fb2017f8e3e5e7b99cb86a535723`
+* **height**: 4,736,100
+* **block time**: Sun Apr 4 03:19:49 2021 UTC
+* **block hash**: `4f8224c1342478318e87bad7024108803cb540909629b1cbf944e1b4efcb218e`
+* **md5**: `dd7cb2867a753c464cbb401af33e9aab`
+* **sha256**: `ce1ca6eb304851c637473c2d08eb447a0d459eac657318c34a26bf9cd7d5af2d`
 
 ### Manual Download
 
 The bootstrap can be downloaded manually using https://tinyurl.com/xst-test-bootstrap
 
-If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/xst-test-hashlist (md5: `098318fe73243ad6daa30fb18c5351f8`).
+If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/xst-test-hashlist (md5: `aeafe5f118b410e88aeef6433b3b5239`).

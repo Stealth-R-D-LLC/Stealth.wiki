@@ -1,16 +1,16 @@
 ## Purpose
 
-These instructions show how to build and deploy the XST client on Ubuntu 18.0.4. These instructions may work for other versions of Ubuntu, with or without slight modifications.
+These instructions show how to build and deploy the XST client on Ubuntu 18.04. These instructions may work for other versions of Ubuntu, with or without slight modifications.
 
 ## Preliminary Advice
 
 * **The recommended way to synchronize the client is through bootstrap.** It is possible to sync much more quickly using a snapshot. Snapshot instructions are elsewhere.
 * All commands assume the [bash shell](https://www.gnu.org/software/bash/manual/html_node/What-is-Bash_003f.html), which is the default for Ubuntu. Commands are meant to be copy-pastable.
-* For security and stability, we recommend using LTS releases of Ubuntu, of which Ubuntu 18.0.4 is one. See https://wiki.ubuntu.com/Releases.
+* For security and stability, we recommend using LTS releases of Ubuntu, of which Ubuntu 18.04 is one. See https://wiki.ubuntu.com/Releases.
 
 ## Build the Daemon
 
-First, begin with a fresh Ubuntu 18.0.4 install. A good service provider with a great price is [OVH](https://www.ovh.com/us/vps/vps-ssd.xml). The minimum memory requirement as of October 2020 is 3 GB, but 4 GB is recommended.
+First, begin with a fresh Ubuntu 18.04 install. A good service provider with a great price is [OVH](https://www.ovh.com/us/vps/vps-ssd.xml). The minimum memory requirement as of October 2020 is 3 GB, but 4 GB is recommended.
 
 ### Update Apt
 

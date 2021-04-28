@@ -15,8 +15,8 @@ Stealth Home Page: https://stealth.org/
 
 Daemon deployment information has been moved to dedicated pages
 
-* [Daemon Deployment on Ubuntu 16.04](https://github.com/StealthSend/Stealth/wiki/Daemon-Client-Deployment-on-Ubuntu-16.0.4)
 * [Daemon Deployment on Ubuntu 18.04](https://github.com/StealthSend/Stealth/wiki/Daemon-Client-Deployment-on-Ubuntu-18.0.4)
+* [Daemon Deployment on Ubuntu 20.04](https://github.com/StealthSend/Stealth/wiki/Daemon-Client-Deployment-on-Ubuntu-20.04)
 
 ## Bootstrapping the Client
 

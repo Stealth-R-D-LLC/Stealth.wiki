@@ -128,7 +128,13 @@ If you used the StealthSend mobile wallet in the previous step, you will need to
 
 Once copied to your desktop, issue the command `gethdaddresses` command in the Stealth client. For example:
 
-```% StealthCoind gethdaddresses xpub661My...
+```
+StealthCoind gethdaddresses xpub661My...
+```
+
+Here the extended public key is represented as `xpub661My...`, **truncated** for formatting. This command, if fully typed out would return:
+
+```
 {
     "external" : [
         {
@@ -149,7 +155,7 @@ Once copied to your desktop, issue the command `gethdaddresses` command in the S
 }
 ```
 
-Here the extended public key is represented as `xpub661My...`, **truncated** for formatting. Notice that two pubkeys are given, one `external` and one `change`. You can use either, but best hygiene is to use the external pubkey. In this example it starts with `030d46`.
+Notice that two pubkeys are given, one `external` and one `change`. You can use either, but best hygiene is to use the external pubkey. In this example it starts with `030d46`.
 
 If these pubkeys come from a [Ledger](https://www.ledger.com/) device, then any funds or StealthNodes at these addresses are protected by the Ledger hardware. It's the most secure way to own a StealthNode.
 
@@ -220,9 +226,9 @@ Here the `vout` of the 2 XST is `0`, circumscribed in red.
 
 You now are ready to purchase your StealthNode.
 
-The purchase command help is (`%` is the [prompt](https://en.wikipedia.org/wiki/Command-line_interface#Command_prompt)):
+The purchase command help is:
 
-```% StealthCoind help purchasestaker
+```StealthCoind help purchasestaker
 purchasestaker <txid> <vout> <alias> <owner> [amount] [manager delegate controller payout]
     <txid> is the transaction ID of the input
     <vout> is the prevout index of the input
@@ -265,3 +271,88 @@ Issue the `purchasestaker` command.
 * The `amount` is the StealthNode price with the 0.1 XST buffer (e.g. `13137.896512`, above).
 * The `manager`, `delegate`, and `controller` are pubkeys from Step 8.
 * The `payout` is your delegate payout. Above we assumed 10% (`10.000`).
+
+## 11. Set the certified node address.
+
+Your StealthNode is highly configurable, allowing for a great deal of operational flexibility, so you can maximize profits and minimize maintenance. One helpful configurable setting is the so-called certified node address.
+
+Since StealthNodes are not yet available on mainnet, I will demonstrate with testnet commands.
+
+### A) Determine your IP address.
+
+You can determine this from your hosting provider's account administration tools.
+
+I'm running the StealthNode aliased `HolyGrail` at IP `80.208.225.215`. As of writing, this setting actually needs correcting.
+
+### B) Determine the StealthNode authority keys.
+
+The command to display the keys is `getstakerauthorities`, which returns both addresses and pubkeys.
+
+```
+StealthCoind getstakerauthorities HolyGrail
+```
+
+```
+{
+    "owner" : {
+        "address" : "mhbrJjyjXThn7xfp1NjUm5EAz1LBQM1dLT",
+        "pubkey" : "02cd85238b5e7615ede6661ae2a8fb57f71d6bdc24b23ec1f91d5b0a7a37e56c7b"
+    },
+    "manager" : {
+        "address" : "miioNof8xQCnvNBukGvybXKDRHMvt5kQze",
+        "pubkey" : "028d9b45f56c6a923fa5eab9a16fa029787923ddc42240be15c3b0bbff0f09fac2"
+    },
+    "delegate" : {
+        "address" : "mhbrJjyjXThn7xfp1NjUm5EAz1LBQM1dLT",
+        "pubkey" : "02cd85238b5e7615ede6661ae2a8fb57f71d6bdc24b23ec1f91d5b0a7a37e56c7b"
+    },
+    "controller" : {
+        "address" : "mn2JbRsAUXprEkPoDggym89uzi7MAkmbmi",
+        "pubkey" : "02dd3bd7efe1cb4aeb0531329c91dbc300ed48d36ed552b41503173621f1148f8b"
+    }
+}
+```
+
+The Owner, Manager, and Delegate can all change the certified node address. Typically, however, this setting is managed by the Delegate. For the HolyGrail StealthNode, the address is `mhbrJjyjXThn7xfp1NjUm5EAz1LBQM1dLT`.
+
+### C) Send the fees for updating the certified node address.
+
+It only costs 0.01 XST to make changes to StealthNodes. The command for sending is `sendtoaddress`:
+
+```
+StealthCoind sendtoaddress mhbrJjyjXThn7xfp1NjUm5EAz1LBQM1dLT 0.01
+```
+
+This command returned the TxID `f7046755eb6b128ffb56be9cb53cc8aae46deaf709252d9bc5232f3366c45b40`.
+
+### D) Determine the `vout` for the fee input.
+
+You will find the `vout` for the 0.01 XST you sent to the Delegate address. See Step 9 above for how to find the `vout`. For example, I issued the command:
+
+```
+StealthCoind gettransaction f7046755eb6b128ffb56be9cb53cc8aae46deaf709252d9bc5232f3366c45b40
+```
+
+The `vout` of the 0.01 XST for this transaction is `0`.
+
+### E) Issue the `setstakermeta` command.
+
+Now we have everything we need to update the certified node address. This change is achieved with the command `setstakermeta`. The help for this command is:
+
+```
+StealthCoind help setstakermeta
+setstakermeta <txid> <vout> <alias> <key> <value>
+    <txid> is the transaction ID of the input
+    <vout> is the prevout index of the input
+    <alias> is a non-case sensitive staker alias
+    <key> is the metadata key
+    <value> is the metatdata value
+```
+
+The `key` for for this transaction is not a public key, but the key of a [key-value pair](https://en.wikipedia.org/wiki/Attribute%E2%80%93value_pair), in this case `certified_node`. The value in this key-value pair is the IP address `80.208.225.225`. Putting it all together the command to update the certified node address for the HolyGrail StealthNode is:
+
+```
+StealthCoind setstakermeta f7046755eb6b128ffb56be9cb53cc8aae46deaf709252d9bc5232f3366c45b40 0 HolyGrail certified_node 80.208.225.215
+```
+
+This command returned the TxID `b3ef8b08da51a0cfe8eaafb8b44a575541074d0c46f8ff93f0584ae297f9f0a2`.

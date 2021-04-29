@@ -349,7 +349,7 @@ setstakermeta <txid> <vout> <alias> <key> <value>
     <value> is the metatdata value
 ```
 
-The `key` for for this transaction is not a public key, but the key of a [key-value pair](https://en.wikipedia.org/wiki/Attribute%E2%80%93value_pair), in this case `certified_node`. The value in this key-value pair is the IP address `80.208.225.225`. Putting it all together the command to update the certified node address for the HolyGrail StealthNode is:
+The `key` for for this transaction is not a public key, but the key of a [key-value pair](https://en.wikipedia.org/wiki/Attribute%E2%80%93value_pair), in this case `certified_node`. The value in this key-value pair is the IP address `80.208.225.215`. Putting it all together the command to update the certified node address for the HolyGrail StealthNode is:
 
 ```
 StealthCoind setstakermeta f7046755eb6b128ffb56be9cb53cc8aae46deaf709252d9bc5232f3366c45b40 0 HolyGrail certified_node 80.208.225.215

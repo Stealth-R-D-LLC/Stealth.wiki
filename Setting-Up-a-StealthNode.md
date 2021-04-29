@@ -259,7 +259,7 @@ StealthCoind getstakerprice
 
 Get this number and add `0.1` to it, as it is always increasing, though very slowly.
 
-As of writing, the StealthNode price is `13137.796512`. Adding `0.11 yields `13137.896512`. This increase ensures your purchase will not be rejected because you didn't offer enough for a StealthNode.
+As of writing, the StealthNode price is `13137.796512`. Adding `0.1 yields `13137.896512`. This increase ensures your purchase will not be rejected because you didn't offer enough for a StealthNode.
 
 Use this new price as the fifth argument to `purchasestaker`.
 

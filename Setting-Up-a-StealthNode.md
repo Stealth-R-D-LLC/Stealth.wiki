@@ -45,7 +45,7 @@ Other self-custody solutions are the [Ledger hardware wallet](https://www.ledger
 
 ## 4. Choose a hosting service.
 
-The recommended resources needed to run a StealthNode are 2 cores, 4 GB of RAM, and 40 GB of SSD storage. Keep in mind that these needs may increase if the Stealth blockchain increases in use. A good hosting provider is [OVH](https://www.ovhcloud.com/en/vps/), with an acceptable VPS option costing only 10.55 USD per month.
+The recommended resources needed to run a StealthNode are 2 cores, 4 GB RAM, and 40 GB SSD storage. Keep in mind that these needs may increase if the Stealth blockchain increases in use. A good hosting provider is [OVH](https://www.ovhcloud.com/en/vps/), with an acceptable VPS option costing only 10.55 USD per month, as of the time of writing.
 
 Please keep in mind that the Stealth client runs behind [Tor](https://www.torproject.org/) by default. Some hosting providers block Tor services. You will need to do your research about any hosting provider you consider.
 
@@ -54,24 +54,29 @@ Please keep in mind that the Stealth client runs behind [Tor](https://www.torpro
 
 To build and bootstrap the client, please see the [instructions for the recommended operating system](https://github.com/StealthSend/Stealth/wiki/Daemon-Client-Deployment-on-Ubuntu-20.04).
 
-Note that the recommended operating system is [Ubuntu 20.04](https://releases.ubuntu.com/20.04/). Please keep this in mind when you set up your server. Instructions for other versions of Ubuntu can be found at the [Stealth wiki](https://github.com/StealthSend/Stealth/wiki).
+Note that the recommended operating system is [Ubuntu 20.04](https://releases.ubuntu.com/20.04/). Please keep this in mind when you set up your server. Instructions for other versions of [Ubuntu](https://ubuntu.com/) can be found at the [Stealth wiki](https://github.com/StealthSend/Stealth/wiki).
 
 These instructions should fully synchronize your Stealth client in about six hours, depending on the speed of your server. 
 
+
 ## 6. Encrypt and backup your wallet file.
 
-* **Create a strong password and store it securely.** Write it down, put it in a safe, and/or add it to your password keeper program. Don't lose this password. Let's use `BADPASSWORD` as an example (don't use this as your password).
-* **Encrypt your wallet with the "encryptwallet" command.** Example: `StealthCoind encryptwallet BADPASSWORD` -- this command will shut down the client.
-* **Make a backup copy of your wallet and put it on your local machine.** From your local machine, use the command `scp` or similar to copy and transfer "wallet.dat". Let's imagine your server's IP is 10.1.1.101. Example: `scp 10.1.1.101:.StealthCoin/wallet.dat Stealth-Wallet-Backup-01.dat` -- This command makes a local copy of "wallet.dat" as "Stealth-Wallet-Backup-01.dat". Make sure you either backup your computer (e.g. with TimeMachine on OSX or whatever on Windows), or make a specific backup of this file on a USB drive that you store securely. Remember where you put any and all backups.
-* **Restart you client.**
+Keeping your wallet secure requires several steps:
+
+* **Create a strong password and store it securely.** Write it down, put it in a safe, and/or add it to your password keeper program. Don't lose this password. Let's use `BADPASSWORD` as an example (don't use this as your password!).
+* **Encrypt your wallet with the `encryptwallet` command.** Example: `StealthCoind encryptwallet BADPASSWORD` -- this command will shut down the client.
+* **Make a backup copy of your wallet and put it on your local machine.** From your local machine, use the command `scp` or similar to copy and transfer `wallet.dat`. Let's imagine your server's IP is `10.1.1.101`. Example: `scp 10.1.1.101:.StealthCoin/wallet.dat Stealth-Wallet-Backup-01.dat` -- This command makes a local copy of `wallet.dat` as `Stealth-Wallet-Backup-01.dat`. Make sure you either backup your computer (e.g. with [Time Machine](https://support.apple.com/en-us/HT201250) on OSX or [similar on Windows](https://www.zdnet.com/article/best-backup-software/)), or make a specific backup of this file on a USB drive that you store securely. **Remember where you put any and all backups.**
+* **Restart you client.** The client stops with `StealthCoind stop` and starts with simply `StealthCoind`.
 * **Unlock your wallet.** You will need your wallet fully unlocked to run a StealthNode. Don't worry, this can be secure if you choose to use a correctly configured owner key, as discussed below. The command to unlock your wallet is `StealthCoind walletpassphrase BADPASSWORD 999999999` -- This command unlocks your wallet for 999,999,999 seconds (over 31 years).
 
 
 ## 7. Determine your Owner key.
 
-It is **highly** recommended to assign ownership of your StealthNode to an address protected by a Ledger hardware wallet or your StealthSend mobile wallet. The following steps are laid out in detail, so seem lengthy. In reality this should only take a few seconds. The only difficult part is transferring the extended key that you copy on your mobile device to your desktop or laptop workstation. A password keeper shared on both devices might be helpful.
+It is **highly** recommended to assign ownership of your StealthNode to an address protected by a [Ledger](https://www.ledger.com/) hardware wallet or your StealthSend mobile wallet for [Android](https://play.google.com/store/apps/details?id=com.stealth.wallet) or [iOS]((https://apps.apple.com/us/app/stealthsend/id1555497657).
 
-The first step is to obtain your HD extended public key. The extended public key is a way to derive addresses without being able to spend funds. It is not good to reveal your extended public key because it allows others to determine which funds are yours, but they can not take your funds with it.
+The following steps are laid out in detail, so seem lengthy. In reality this should only take a few seconds. The only difficult part is transferring the extended key that you copy on your mobile device to your desktop or laptop workstation. A password keeper, like [Bitwarden](https://bitwarden.com/) or [LastPass](https://www.lastpass.com/) shared on both devices might be helpful.
+
+The first step is to obtain your HD extended public key. The extended public key is a way to derive addresses without being able to spend funds. It is not good to reveal your extended public key because it allows others to determine which funds are yours, but they cannot take your funds with it.
 
 ### Obtaining the Extended Public Key from Ledger
 
@@ -119,11 +124,11 @@ The following instructions assume you have already set up your StealthSend mobil
 
 The extended public key is a way to derive practically unlimited addresses (each address corresponds to a public key).
 
-If you used the StealthSend mobile wallet in the previous step, you will need to transfer your extended public key from your mobile clipboard to your desktop. There are many solutions. The best is probably to put it in a password keeper (like LastPass) that you use on both devices.
+If you used the StealthSend mobile wallet in the previous step, you will need to transfer your extended public key from your mobile clipboard to your desktop. There are many solutions. The best is probably to put it in a password keeper (like [Bitwarden](https://bitwarden.com/) or [LastPass](https://www.lastpass.com/)) that you use on both devices.
 
 Once copied to your desktop, issue the command `gethdaddresses` command in the Stealth client. For example:
 
-```% StealthCoind gethdaddresses xpub661MyMwAqRbcGrAJ18XzgcZrYYfmvrXsLyb2Po2zJH468pX5b13DVu3rvffM9uMnP7Ttx8X3aiFjriSpCS38KtPKToMmE5Z6Vs5HqZezjzD
+```% StealthCoind gethdaddresses xpub661My...
 {
     "external" : [
         {
@@ -144,16 +149,16 @@ Once copied to your desktop, issue the command `gethdaddresses` command in the S
 }
 ```
 
-Here the extended public key is `xpub661MyMw...`. Notice that two pubkeys are given, one "external" and one "change". You can use either, but best hygiene is to use the external pubkey. In this example it starts with `030d46`.
+Here the extended public key is represented as `xpub661My...`, **truncated** for formatting. Notice that two pubkeys are given, one `external` and one `change`. You can use either, but best hygiene is to use the external pubkey. In this example it starts with `030d46`.
 
-If these pubkeys come from a Ledger hardware, then any funds or StealthNodes at these addresses are protected by the Ledger hardware. It's the most secure way to own a StealthNode.
+If these pubkeys come from a [Ledger](https://www.ledger.com/) device, then any funds or StealthNodes at these addresses are protected by the Ledger hardware. It's the most secure way to own a StealthNode.
 
 Copy the Owner pubkey you choose to a text file.
 
 
 ## 8. Determine the Manager, Delegate, and Controller keys.
 
-The StealthNode Manager, Delegate, and Controller keys are critical for operation of a StealthNode. They can be changed, and different people can be assigned to different keys, to divide labor. The function of the various keys are summarized on [Medium](https://medium.com/stealthsend/sdbs-34-final-testnet-push-before-mainnet-junaeth-e91114cf31b6) under the heading "New StealthNode Manager Authority".
+The StealthNode Manager, Delegate, and Controller keys are critical for the operation of a StealthNode. They can be changed, and different people can be assigned to different keys, to divide labor. The function of the various keys are summarized on [Medium](https://medium.com/stealthsend/sdbs-34-final-testnet-push-before-mainnet-junaeth-e91114cf31b6) under the heading "New StealthNode Manager Authority".
 
 To obtain three different keys, run the these commands, saving the pubkey from each.
 
@@ -170,7 +175,7 @@ StealthCoind validateaddress `StealthCoind getnewaddress 'SN Delegate'` | grep p
 StealthCoind validateaddress `StealthCoind getnewaddress 'SN Controller'` | grep pubkey
 ```
 
-By now you should have four different pubkeys, each corresponding to a different address. You should have these pubkeys saved in a text file for when you purchase your StealthNode.
+By now you should have four different pubkeys, each corresponding to a different address. You should have these pubkeys saved in a text file for when you purchase your StealthNode. It is recommended to label these pubkeys in the text file so you know which is which in Step 10.
 
 
 ## 9. Create the purchase input transaction.
@@ -180,10 +185,10 @@ A StealthNode can be purchased from any address, but, at the moment, only throug
 First, create a purchase address with the command:
 
 ```
-StealthCoind getnewaddress 'Purchase Account'
+StealthCoind getnewaddress 'Purchasing Account'
 ```
 
-Now, send the price of the StealthNode to this new address. You can send from anywhere, like Bittrex, Ledger Live or the StealthSend mobile app.
+Now, send the price of the StealthNode to this new address. You can send from anywhere, like Bittrex, Ledger Live, or the StealthSend mobile app.
 
 It is IMPORTANT to send all of the purchase price as a **single transaction**. We will call this transaction the "purchase input transaction".
 
@@ -193,7 +198,7 @@ Note the transaction ID (TxID). TxIDs look like this:
 b168307cb9bcf7b27c5be6ba6248e5db3e1062693a87941550c2f5009afbfc87
 ```
 
-Use your purchase input transaction ID to determine the `vout` of the purchase funds. Here I will issue the command with the above TxID. In this transaction, 2 XST were sent to the address `S9ZvBj2mC3X5hkAdfCd8h2SRw87ZNfjwXe`.
+Use your purchase input transaction TxID to determine the `vout` of the purchase funds. Here I will issue the command with the above TxID. In this transaction, 2 XST were sent to the address `S9ZvBj2mC3X5hkAdfCd8h2SRw87ZNfjwXe`.
 
 
 Issue the `gettransaction` command to display all of the information about the purchase input transaction. I will use the above TxID as an example, though it is not a purchase input transaction.
@@ -215,7 +220,7 @@ Here the `vout` of the 2 XST is `0`, circumscribed in red.
 
 You now are ready to purchase your StealthNode.
 
-The purchase command help is
+The purchase command help is (`%` is the [prompt](https://en.wikipedia.org/wiki/Command-line_interface#Command_prompt)):
 
 ```% StealthCoind help purchasestaker
 purchasestaker <txid> <vout> <alias> <owner> [amount] [manager delegate controller payout]
@@ -238,7 +243,7 @@ purchasestaker <txid> <vout> <alias> <owner> [amount] [manager delegate controll
 requires wallet passphrase to be set with walletpassphrase first
 ```
 
-If you have assigned a distinct delegate, you will want to determine what percent of the block rewards they will earn for their services. Let's assume 10%, which will be expressed as 10.000.
+If you have assigned a distinct Delegate, you will want to determine what percent of the block rewards they will earn for their services. Let's assume 10%, which will be expressed as `10.000`.
 
 Also, it will be good to determine the most updated StealthNode price:
 
@@ -246,17 +251,17 @@ Also, it will be good to determine the most updated StealthNode price:
 StealthCoind getstakerprice
 ```
 
-Get this number and add 0.1 to it, as it is always increasing, though very slowly.
+Get this number and add `0.1` to it, as it is always increasing, though very slowly.
 
-As of writing, the StealthNode price is 13137.79651200. Adding 0.1 yields 13137.89651200. This increase ensures your purchase will not be rejected because you didn't offer enough for a StealthNode.
+As of writing, the StealthNode price is `13137.796512`. Adding `0.11 yields `13137.896512`. This increase ensures your purchase will not be rejected because you didn't offer enough for a StealthNode.
 
-Use this new price as the fifth argument to purchase staker.
+Use this new price as the fifth argument to `purchasestaker`.
 
 Issue the `purchasestaker` command.
 
 * The `txid` and `vout` are from your purchase input transaction from Step 9.
-* Alias is a name of your choosing, conforming to the naming rules. See the recent [Medium article](https://medium.com/stealthsend/sdbs-34-final-testnet-push-before-mainnet-junaeth-e91114cf31b6) for details on naming.
+* The `alias` is a name of your choosing, conforming to the naming rules. See the recent [Medium article](https://medium.com/stealthsend/sdbs-34-final-testnet-push-before-mainnet-junaeth-e91114cf31b6) for details on naming.
 * The `owner` is your owner key from Step 7.
-* The `amount` is the StealthNode price with the 0.1 XST buffer (e.g. 13137.89651200, above).
-* The `manager`, `delegate`, and `controller` are keys from Step 8.
-* The `payout` is your delegate payout. Above we assumed 10% (10.000).
+* The `amount` is the StealthNode price with the 0.1 XST buffer (e.g. `13137.896512`, above).
+* The `manager`, `delegate`, and `controller` are pubkeys from Step 8.
+* The `payout` is your delegate payout. Above we assumed 10% (`10.000`).

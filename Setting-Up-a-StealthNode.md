@@ -2,7 +2,9 @@
 
 This page details the steps to set up a StealthNode.
 
-1. Do you what it takes to run a StealthNode?
+The steps, detailed below, are:
+
+1. Do you have what it takes to run a StealthNode?
 2. Determine the price.
 3. Acquire the XST.
 4. Choose a hosting service.

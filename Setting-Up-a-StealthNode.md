@@ -72,7 +72,7 @@ Keeping your wallet secure requires several steps:
 
 ## 7. Determine your Owner key.
 
-It is **highly** recommended to assign ownership of your StealthNode to an address protected by a [Ledger](https://www.ledger.com/) hardware wallet or your StealthSend mobile wallet for [Android](https://play.google.com/store/apps/details?id=com.stealth.wallet) or [iOS]((https://apps.apple.com/us/app/stealthsend/id1555497657).
+It is **highly** recommended to assign ownership of your StealthNode to an address protected by a [Ledger](https://www.ledger.com/) hardware wallet or your StealthSend mobile wallet for [Android](https://play.google.com/store/apps/details?id=com.stealth.wallet) or [iOS](https://apps.apple.com/us/app/stealthsend/id1555497657).
 
 The following steps are laid out in detail, so seem lengthy. In reality this should only take a few seconds. The only difficult part is transferring the extended key that you copy on your mobile device to your desktop or laptop workstation. A password keeper, like [Bitwarden](https://bitwarden.com/) or [LastPass](https://www.lastpass.com/) shared on both devices might be helpful.
 

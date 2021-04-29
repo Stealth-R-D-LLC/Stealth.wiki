@@ -313,7 +313,7 @@ StealthCoind getstakerauthorities HolyGrail
 }
 ```
 
-The Owner, Manager, and Delegate can all change the certified node address. Typically, however, this setting is managed by the Delegate. For the HolyGrail StealthNode, the address is `mhbrJjyjXThn7xfp1NjUm5EAz1LBQM1dLT`.
+The Owner, Manager, and Delegate can all change the certified node address. Typically, however, this setting is managed by the Delegate because the Delegate key (and hence the Delegate's server) signs the blocks. For the HolyGrail StealthNode, the address is `mhbrJjyjXThn7xfp1NjUm5EAz1LBQM1dLT`.
 
 ### C) Send the fees for updating the certified node address.
 

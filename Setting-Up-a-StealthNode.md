@@ -105,7 +105,7 @@ The following instructions assume you have already [set up your Ledger for Steal
 
 ### Obtaining the Extended Public Key from the StealthSend Mobile App
 
-The following instructions assume you have already set up your StealthSend mobile app for [Android](https://play.google.com/store/apps/details?id=com.stealth.wallet) or [iOS]((https://apps.apple.com/us/app/stealthsend/id1555497657).
+The following instructions assume you have already set up your StealthSend mobile app for [Android](https://play.google.com/store/apps/details?id=com.stealth.wallet) or [iOS](https://apps.apple.com/us/app/stealthsend/id1555497657).
 
 #### A) Select the account to use.
 

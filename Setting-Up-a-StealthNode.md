@@ -274,7 +274,7 @@ Issue the `purchasestaker` command.
 
 ## 11. Set the certified node address.
 
-Your StealthNode is highly configurable, allowing for a great deal of operational flexibility, so you can maximize profits and minimize maintenance. One helpful configurable setting is the so-called certified node address.
+Your StealthNode is highly configurable, allowing for a great deal of operational flexibility, so you can maximize profits and minimize maintenance. One helpful configurable setting is the so-called certified node address. This setting allows your StealthNode to have preferential connections to the rest of the network, creating a network core of highly connected validators. Read more on [Medium](https://medium.com/stealthsend/stealth-qpos-certified-nodes-bec81cc23638).
 
 Since StealthNodes are not yet available on mainnet, I will demonstrate with testnet commands.
 

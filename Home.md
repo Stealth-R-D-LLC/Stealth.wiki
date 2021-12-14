@@ -20,7 +20,8 @@ Daemon deployment information has been moved to dedicated pages
 
 ## Bootstrapping the Client
 
-* [Testnet Instructions](https://github.com/StealthSend/Stealth/wiki/Testnet-Bootstrap-Instructions)
+* [Mainnet Bootstrap Instructions](https://github.com/StealthSend/Stealth/wiki/Mainnet-Bootstrap-Instructions)
+* [Testnet Bootstrap Instructions](https://github.com/StealthSend/Stealth/wiki/Testnet-Bootstrap-Instructions)
 
 ## Coming Soon
 

@@ -143,7 +143,7 @@ Start the client with the command
 
 ```StealthCoind```
 
-Allow it to bootstrap. With a 4 GB VPS, bootstrap should take 3 - 4 hours. Compare your block count to that found at https://chain.stealthcoin.com, https://blocks.stealthcoin.com, or https://chainz.cryptoid.info/xst/
+Allow it to bootstrap. With a 4 GB VPS, bootstrap should take 3 - 4 hours. Compare your block count to that found at https://www.stealthmonitor.org/.
 
 Your block count can be obtained with
 

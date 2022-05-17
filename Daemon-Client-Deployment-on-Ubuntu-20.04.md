@@ -77,15 +77,15 @@ Unfortunately the boost dependency has periodic updates that break backwards com
 ```
 # there is no need to modify the following environment variables
 BOOSTR=1
-BOOSTS=65
-BOOSTM=1
+BOOSTS=72
+BOOSTM=0
 BOOSTP=${BOOSTR}_${BOOSTS}_${BOOSTM}
 BOOSTV=${BOOSTR}.${BOOSTS}.${BOOSTM}
 BUILDDIR=build-xst
 BOOST_ROOT=${DEPS}/boost/boost-xst
 
 mkdir -p ${DEPS}/boost
-cd ${DEPS}
+cd ${DEPS}/boost
 wget https://sourceforge.net/projects/boost/files/boost/${BOOSTV}/boost_${BOOSTP}.tar.bz2
 tar xvf boost_${BOOSTP}.tar.bz2
 mkdir -p ${BOOST_ROOT}

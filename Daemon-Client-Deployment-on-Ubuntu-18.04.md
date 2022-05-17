@@ -76,8 +76,8 @@ Unfortunately the boost dependency has periodic updates that break backwards com
 ```
 # there is no need to modify the following environment variables
 BOOSTR=1
-BOOSTS=65
-BOOSTM=1
+BOOSTS=72
+BOOSTM=0
 BOOSTP=${BOOSTR}_${BOOSTS}_${BOOSTM}
 BOOSTV=${BOOSTR}.${BOOSTS}.${BOOSTM}
 BUILDDIR=build-xst

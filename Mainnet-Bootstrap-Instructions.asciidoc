@@ -1,0 +1,52 @@
+This page has instructions for bootstrapping a **Stealth** mainnet daemon.
+Below these instructions is specific information about the bootstrap file itself.
+
+== Summary
+
+* **direct download**: https://tinyurl.com/stealthbootstrap
+* **height**: 23,942,500
+* **block time**: Sat Sep 21 17:24:32 2024 UTC
+
+== Instructions
+
+1. Ensure your **Stealth** source directory is up to date, for example do one of the following:
+    *  `git clone https://github.com/Stealth-R-D-LLC/Stealth.git`
+    *  `cd Stealth && git pull origin master`
+3. Make the newest `StealthCoind` (see https://github.com/Stealth-R-D-LLC/Stealth/wiki/Mainnet-Bootstrap-Instructions[the installation guide]):
+    *  `cd Stealth && mkdir build && cd build && cmake .. && make`
+4. Install the daemon (optional, default is `/usr/local/bin`):
+    * `make install`
+5. Stop the daemon (assuming we are in the `build` directory):
+    * `./StealthCoind stop`
+6. Delete old data from the Stealth data directory, e.g.:
+    * `cd ~/.StealthCoin`
+    * `rm -rf blk*.dat database db.log debug.log txleveldb StealthCoin.pid peers.dat`++
+7. Download the bootstrap and unpack it using the `download-stealth-bootstrap`, which is put in the `build` directory and copied to the install location if `make install` was executed (assuming we changed back to the build directory):
+    * `./download-stealth-bootstrap`
+8. Ensure `bootstrap.dat` was extracted to your **Stealth** data directory, e.g.:
+    * `ls "${HOME}/.StealthCoin"`
+9. Start the daemon
+    * `./StealthCoind`
+
+**Bootstrapping can take days.**
+
+You can check the bootstrap progress by tailing the log file:
+
+[source,bash]
+----
+tail -20 "${HOME}/.StealthCoin/debug.log
+----
+
+== Specific Info
+
+=== Latest Bootstrap Info
+
+* **block hash**: `fdb9f197ea7a49e9616355414e94325676d05fe8a335a145d12d52e1405ece09`
+* **md5**: `1c38c36cb4d5b11712bb8fdbaa8cad44`
+* **sha256**: `d674a91a82af4276f69f45ee524327aae914b86c1d61e1182347f404f365d379`
+
+=== Manual Download
+
+The bootstrap can be downloaded manually using https://tinyurl.com/stealthbootstrap
+
+If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/stealthhashlist (md5: `a6b920a6ba23bf3ec0cb3d43a271c078`).

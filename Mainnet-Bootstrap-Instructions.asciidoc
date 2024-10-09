@@ -20,7 +20,7 @@ Below these instructions is specific information about the bootstrap file itself
     * `./StealthCoind stop`
 6. Delete old data from the Stealth data directory, e.g.:
     * `cd ~/.StealthCoin`
-    * `rm -rf blk*.dat database db.log debug.log txleveldb StealthCoin.pid peers.dat`++
+    * `rm -rf blk*.dat database db.log debug.log txleveldb StealthCoin.pid peers.dat`
 7. Download the bootstrap and unpack it using the `download-stealth-bootstrap`, which is put in the `build` directory and copied to the install location if `make install` was executed (assuming we changed back to the build directory):
     * `./download-stealth-bootstrap`
 8. Ensure `bootstrap.dat` was extracted to your **Stealth** data directory, e.g.:

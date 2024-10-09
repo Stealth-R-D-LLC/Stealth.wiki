@@ -26,7 +26,7 @@ If you are upgrading from v3.1.8 or less to v3.2 or greater, please note the fol
 
 ## Daemon Deployment
 
-https://github.com/Stealth-R-D-LLC/Stealth/wiki/Stealth-Installation-Guide
+* https://github.com/Stealth-R-D-LLC/Stealth/wiki/Stealth-Installation-Guide
 
 ## Bootstrapping the Client
 

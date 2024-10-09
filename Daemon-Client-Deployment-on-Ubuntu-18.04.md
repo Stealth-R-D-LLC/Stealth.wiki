@@ -1,3 +1,11 @@
+## Deprecated
+
+These instructions are deprecated and may not work. This page is left here for reference and is subject to deletion without notice.
+
+
+***
+
+
 ## Purpose
 
 These instructions show how to build and deploy the XST client on Ubuntu 18.04. These instructions may work for other versions of Ubuntu, with or without slight modifications.

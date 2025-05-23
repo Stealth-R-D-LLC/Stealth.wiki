@@ -31,8 +31,8 @@ Typically, the commands are:
 
 [source,bash]
 ----
-sudo rm /usr/local/lib/libdb*
-sudo rm /usr/local/lib/db.*h
+sudo rm /usr/local/lib/libdb* /usr/local/lib/db.*h
+sudo rm /usr/local/include/db.h /usr/local/include/db_cxx.h
 ----
 
 It is likely worthwhile to run these commands if you are upgrading `StealthCoind`.

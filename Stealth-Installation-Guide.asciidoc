@@ -110,8 +110,9 @@ Because Stealth uses the CMake unified build system, the only build steps that s
 
 Instructions for Linux (Ubuntu, Fedora, & CentOS), macOS (using https://brew.sh/[Homebrew]), and FreeBSD follow.
 
-Building has been tested successfully on newer versions of each (as of September 2024).
+Building has been tested successfully on newer versions of each (as of May 2025).
 
+* Ubuntu 24.04.2 LTS, a.k.a "Noble Numbat"
 * Ubuntu 22.04 LTS, a.k.a "Jammy Jellyfish"
 * Fedora 40
 * CentOS 9, a.k.a "Stream"

@@ -4,6 +4,7 @@ Below these instructions is specific information about the bootstrap file itself
 == Summary
 
 * **direct download**: https://tinyurl.com/stealthbootstrap
+* **size**: 3.47 GB
 * **height**: 28,630,000
 * **block time**: Thu Jul 3 04:44:52 2025 UTC
 
@@ -39,7 +40,9 @@ tail -20 "${HOME}/.StealthCoin/debug.log
 
 == Latest Bootstrap Info
 
+* **size**: 3.47 GB
 * **height**: 28,630,000
+* **block time**: Thu Jul 3 04:44:52 2025 UTC
 * **block hash**: `842d1440e456ba6b9072a90471dc1cbb75ddf67e0ef788f3dd51d05accff8c3f`
 * **md5**: `56a17de0ea2bfbd21e7b71426f12f821`
 * **sha256**: `73f2d3e643903803048525f60af27ad96519a42067ad10dc82e4f654c1a83d82`
@@ -48,4 +51,4 @@ tail -20 "${HOME}/.StealthCoin/debug.log
 
 The bootstrap can be downloaded manually using https://tinyurl.com/stealthbootstrap
 
-If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/stealthhashlist (sha256: `24f0c6f0d5f237bd56bbaae9d1a4bc88f481792aa06c8ae7acc73cf5cbba8702`).
+If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/stealthhashlist (sha256: `24f0c6f0d5f237bd56bbaae9d1a4bc88f481792aa06c8ae7acc73cf5cbba8702`, 941.3 MB).

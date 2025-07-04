@@ -37,16 +37,14 @@ You can check the bootstrap progress by tailing the log file:
 tail -20 "${HOME}/.StealthCoin/debug.log
 ----
 
-== Specific Info
-
-=== Latest Bootstrap Info
+== Latest Bootstrap Info
 
 * **height**: 28,630,000
 * **block hash**: `842d1440e456ba6b9072a90471dc1cbb75ddf67e0ef788f3dd51d05accff8c3f`
 * **md5**: `56a17de0ea2bfbd21e7b71426f12f821`
 * **sha256**: `73f2d3e643903803048525f60af27ad96519a42067ad10dc82e4f654c1a83d82`
 
-=== Manual Download
+== Manual Download
 
 The bootstrap can be downloaded manually using https://tinyurl.com/stealthbootstrap
 

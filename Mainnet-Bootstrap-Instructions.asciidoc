@@ -51,4 +51,6 @@ tail -20 "${HOME}/.StealthCoin/debug.log
 
 The bootstrap can be downloaded manually using https://tinyurl.com/stealthbootstrap
 
-If you want to make your own bootstrap, the linearized hash list corresponding to this bootstrap is at https://tinyurl.com/stealthhashlist (sha256: `110872fa6372e4cfee9a7a9d61db4c27a1ace1226b9fdfac44a5db162c1a1eb0`, 1.15 GB).
+If you want to make your own bootstrap, the linearized hash list corresponding to
+this bootstrap is at https://tinyurl.com/stealthhashlist
+(sha256: `110872fa6372e4cfee9a7a9d61db4c27a1ace1226b9fdfac44a5db162c1a1eb0`, 1.15 GB).

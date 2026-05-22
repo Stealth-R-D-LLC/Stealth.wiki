@@ -13,7 +13,7 @@ Below these instructions is specific information about the snapshot file itself.
 1. Ensure your **Stealth** source directory is up to date, for example do one of the following:
     *  `git clone https://github.com/Stealth-R-D-LLC/Stealth.git`
     *  `cd Stealth && git pull origin master`
-3. Make the newest `StealthCoind` (see https://github.com/Stealth-R-D-LLC/Stealth/wiki/Mainnet-Bootstrap-Instructions[the installation guide]):
+3. Make the newest `StealthCoind` (see https://github.com/Stealth-R-D-LLC/Stealth/wiki/Stealth-Installation-Guide[the installation guide]):
     *  `cd Stealth && mkdir build && cd build && cmake .. && make`
 4. Install the daemon (optional, default is `/usr/local/bin`):
     * `make install`

@@ -382,6 +382,40 @@ git clone https://github.com/Stealth-R-D-LLC/Stealth.git
 ----
 
 
+== Berkeley DB Special Instructions
+
+It is advisable to not rely on system installs of Berkeley DB and to install a hand-built version of Berkeley DB 4.8.
+
+The following commands will build and install Berkeley DB 4.8 into a common location (please note differences between Mac and Linux in the following commands):
+
+[source,bash]
+----
+mkdir -p ${HOME}/Deps/bdb
+cd ${HOME}/Deps/bdb
+wget http://download.oracle.com/berkeley-db/db-4.8.30.NC.tar.gz
+echo '12edc0df75bf9abd7f82f821795bcee50f42cb2e5f76a6a281b85732798364ef db-4.8.30.NC.tar.gz' | sha256sum -c
+tar xvf db-4.8.30.NC.tar.gz
+cd db-4.8.30.NC/build_unix/
+# fix atomic* naming conflicts in newer compilers
+# for linux
+sed -i 's/__atomic_compare_exchange/__atomic_compare_exchange_db/g' ../dbinc/atomic.h
+sed -i 's/atomic_init/atomic_init_db/g' ../dbinc/atomic.h \
+                                        ../mp/mp_fget.c ../mp/mp_mvcc.c \
+                                        ../mp/mp_region.c \
+                                        ../mutex/mut_method.c ../mutex/mut_tas.c
+# for macos
+# sed -i '' -e 's/__atomic_compare_exchange/__atomic_compare_exchange_db/g' ../dbinc/atomic.h
+# sed -i '' -e 's/atomic_init/atomic_init_db/g' ../dbinc/atomic.h \
+#                                               ../mp/mp_fget.c ../mp/mp_mvcc.c \
+#                                               ../mp/mp_region.c \
+#                                               ../mutex/mut_method.c ../mutex/mut_tas.c
+export CFLAGS="-Wno-error=implicit-function-declaration"
+../dist/configure --disable-shared --enable-cxx --with-pic
+make -j${NCORES}
+sudo make install
+----
+
+
 == Making the Stealth Daemon
 
 The recommended way to build the Stealth daemon is from a directory called "`build`", created at the top of the source bundle obtained from "`git clone`".

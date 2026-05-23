@@ -368,20 +368,6 @@ The daemon can build under https://sourceforge.net/projects/mingw/[MinGW], but W
 To host **StealthCoind** on Windows, users are encouraged to use https://www.docker.com/[Docker] with the "`Dockerfile`" in the "`contrib/docker`" directory.
 
 
-== Download the Stealth Source for Building
-
-The Stealth source is hosted on GitHub at https://github.com/Stealth-R-D-LLC/Stealth/.
-The default branch therein is "`master`" and will contain the latest stable Stealth codebase.
-
-[source,bash]
-----
-mkdir -p ${HOME}/Code
-cd ${HOME}/Code
-# creates the directory called "Stealth" that contains the source code
-git clone https://github.com/Stealth-R-D-LLC/Stealth.git
-----
-
-
 == Berkeley DB Special Instructions
 
 It is advisable to not rely on system installs of Berkeley DB and to install a hand-built version of Berkeley DB 4.8.
@@ -413,6 +399,19 @@ export CFLAGS="-Wno-error=implicit-function-declaration"
 ../dist/configure --disable-shared --enable-cxx --with-pic
 make -j${NCORES}
 sudo make install
+----
+
+== Download the Stealth Source for Building
+
+The Stealth source is hosted on GitHub at https://github.com/Stealth-R-D-LLC/Stealth/.
+The default branch therein is "`master`" and will contain the latest stable Stealth codebase.
+
+[source,bash]
+----
+mkdir -p ${HOME}/Code
+cd ${HOME}/Code
+# creates the directory called "Stealth" that contains the source code
+git clone https://github.com/Stealth-R-D-LLC/Stealth.git
 ----
 
 

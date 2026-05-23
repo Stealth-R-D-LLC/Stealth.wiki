@@ -397,6 +397,7 @@ sed -i 's/atomic_init/atomic_init_db/g' ../dbinc/atomic.h \
 #                                               ../mutex/mut_method.c ../mutex/mut_tas.c
 export CFLAGS="-Wno-error=implicit-function-declaration"
 ../dist/configure --disable-shared --enable-cxx --with-pic
+NCORES=$(( $(grep -c processor /proc/cpuinfo) - 1 ))
 make -j${NCORES}
 sudo make install
 ----

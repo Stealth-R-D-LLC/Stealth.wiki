@@ -4,29 +4,29 @@ Below these instructions is specific information about the bootstrap file itself
 == Summary
 
 * **direct download**: https://tinyurl.com/stealthbootstrap
-* **size**: 4.23 GB
-* **height**: 33,308,800
-* **block time**: Sat Apr  4 05:58:47 2026 UTC
+* **size**: 4.70 GB
+* **height**: 37,586,100
+* **block time**: Sun Dec 20 17:12:02 2026 UTC
 
 == Instructions
 
 1. Ensure your **Stealth** source directory is up to date, for example do one of the following:
     *  `git clone https://github.com/Stealth-R-D-LLC/Stealth.git`
     *  `cd Stealth && git pull origin master`
-3. Make the newest `StealthCoind` (see https://github.com/Stealth-R-D-LLC/Stealth/wiki/Stealth-Installation-Guide[the installation guide]):
+2. Make the newest `StealthCoind` (see https://github.com/Stealth-R-D-LLC/Stealth/wiki/Stealth-Installation-Guide[the installation guide]):
     *  `cd Stealth && mkdir build && cd build && cmake .. && make`
-4. Install the daemon (optional, default is `/usr/local/bin`):
+3. Install the daemon (optional, default is `/usr/local/bin`):
     * `make install`
-5. Stop the daemon (assuming we are in the `build` directory):
+4. Stop the daemon (assuming we are in the `build` directory):
     * `./StealthCoind stop`
-6. Delete old data from the Stealth data directory, e.g.:
+5. Delete old data from the Stealth data directory, e.g.:
     * `cd ~/.StealthCoin`
     * `rm -rf blk*.dat database db.log debug.log txleveldb StealthCoin.pid peers.dat`
-7. Download the bootstrap and unpack it using the `download-stealth-bootstrap`, which is put in the `build` directory and copied to the install location if `make install` was executed (assuming we changed back to the build directory):
+6. Download the bootstrap and unpack it using the `download-stealth-bootstrap`, which is put in the `build` directory and copied to the install location if `make install` was executed (assuming we changed back to the build directory):
     * `./download-stealth-bootstrap`
-8. Ensure `bootstrap.dat` was extracted to your **Stealth** data directory, e.g.:
+7. Ensure `bootstrap.dat` was extracted to your **Stealth** data directory, e.g.:
     * `ls "${HOME}/.StealthCoin"`
-9. Start the daemon
+8. Start the daemon
     * `./StealthCoind`
 
 **Bootstrapping can take days.**
@@ -35,17 +35,17 @@ You can check the bootstrap progress by tailing the log file:
 
 [source,bash]
 ----
-tail -20 "${HOME}/.StealthCoin/debug.log
+tail -20 "${HOME}/.StealthCoin/debug.log"
 ----
 
 == Latest Bootstrap Info
 
-* **size**: 4.23 GB
-* **height**: 33,308,800
-* **block time**: Sat Apr  4 05:58:47 2026 UTC
-* **block hash**: `02470925603249a64b78e3203ab697c6328bc939fcf387bfa602fd937c547f91`
-* **md5**: `b2e24af3114e3fa3ca0a5897631da4d1`
-* **sha256**: `5abea6a8f50531ed9d32c9012815484c783ae9e28c1b6ced70e32daa642fdea5`
+* **size**: 4.70 GB
+* **height**: 37,586,100
+* **block time**: Sun Dec 20 17:12:02 2026 UTC
+* **block hash**: `0fa99bd2603617ee10ecdb65196b9dea567d962a4bca8907f63c8cb31f7041ac`
+* **md5**: `ee30b71cd428be6c8e0dcdf689cd96c6`
+* **sha256**: `bb4ac060d26d809e33c9fa97ca1c2688b9329efa4b3bb3a5302d429de0330b43`
 
 == Manual Download
 
@@ -53,4 +53,4 @@ The bootstrap can be downloaded manually using https://tinyurl.com/stealthbootst
 
 If you want to make your own bootstrap, the linearized hash list corresponding to
 this bootstrap is at https://tinyurl.com/stealthhashlist
-(sha256: `110872fa6372e4cfee9a7a9d61db4c27a1ace1226b9fdfac44a5db162c1a1eb0`, 1.15 GB).
+(sha256: `a9ef427e76285284a58957697fbc7c03c4a742d0289d0c1aeeda499ca756e711`, 1.30 GB).
